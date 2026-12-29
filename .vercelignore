@@ -1,0 +1,8 @@
+.superpowers/
+.env*
+*.log
+.next/
+node_modules/
+.local-audio/
+*.tsbuildinfo
+package-lock.json

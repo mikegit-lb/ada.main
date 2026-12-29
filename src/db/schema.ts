@@ -93,6 +93,15 @@ export const studentCourseEnrollments = pgTable(
 );
 
 // 5. invite_codes
+export const notebookPages = pgTable('notebook_pages', {
+  studentId: uuid('student_id').notNull().references(() => students.id, { onDelete: 'cascade' }),
+  courseId: text('course_id').notNull(),
+  workshop: text('workshop').notNull(),
+  draft: text('draft').notNull(),
+  done: integer('done').array().notNull(),
+  revision: integer('revision').notNull(),
+}, t => [primaryKey({ columns: [t.studentId, t.courseId, t.workshop] })]);
+
 export const inviteCodes = pgTable('invite_codes', {
   code: text('code').primaryKey(),
   createdByUserId: uuid('created_by_user_id')

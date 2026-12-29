@@ -16,4 +16,4 @@ Use one workshop across two short sessions. First model the words and rule, then
 
 After each group, revisit three words and one question from an earlier group without showing the answers. Ask the child to make a new message using those words. Mark each skill as independent, with a prompt or needs another try. Check meaning before correcting one language point. Speaking and writing checkmarks are self-reports, not assessed scores.
 
-Drafts and ticks stay in browser storage, separately keyed by student and workshop. Demo users on one browser share a notebook. Use invented details. No notebook scores go to the adult dashboard.
+Drafts and ticks save locally. Signed-in learners can save each workshop to their account to resume on another device. Refresh to load new account copies. Compare conflicting pages before replacing either copy. Linked adults can open A1 notebook progress in Overview for counts only. Demo users on one browser share a local notebook. Use invented details.

@@ -41,6 +41,30 @@ const TABS: ReadonlyArray<{ id: DashboardTabId; label: string }> = [
   { id: 'focus', label: 'Focus & Rewards' },
 ];
 
+function NotebookSummary({ studentId }: { studentId: string }) {
+  const [summary, setSummary] = useState<{ finished: number; total: number; skills: number[] }>();
+  const [failed, setFailed] = useState(false);
+  async function load() {
+    setFailed(false);
+    try {
+      const res = await fetch('/api/notebook?studentId=' + encodeURIComponent(studentId));
+      if (!res.ok) throw Error();
+      setSummary(await res.json());
+    } catch { setFailed(true); }
+  }
+  return <details className="my-5 rounded-xl border bg-white p-5" onToggle={e => {
+    if (e.currentTarget.open) void load();
+  }}>
+    <summary className="cursor-pointer font-bold">A1 notebook progress</summary>
+    {failed ? <p>Could not load progress. Close and reopen to retry.</p> : summary ? <>
+      <p>{summary.finished} of {summary.total} workshops complete</p>
+      <ul>{['Words','Grammar','Reading','Speaking','Writing'].map((label,i) =>
+        <li key={label}>{label} · {summary.skills[i]} / {summary.total}</li>)}</ul>
+      <p>Account saves only. Speaking and writing are self-checked.</p>
+    </> : <p>Loading…</p>}
+  </details>;
+}
+
 export function DashboardClient({
   adult,
   initialStudents,
@@ -336,7 +360,11 @@ export function DashboardClient({
         ) : (
           <>
             {activeTab === 'overview' && (
-              <OverviewTab overview={overview} onNavigateTab={(tab) => setActiveTab(tab)} />
+              <>
+                <OverviewTab overview={overview} onNavigateTab={(tab) => setActiveTab(tab)} />
+                {selectedCourseId === DEFAULT_COURSE_ID && overview.student.id === selectedStudentId &&
+                  <NotebookSummary key={selectedStudentId} studentId={selectedStudentId} />}
+              </>
             )}
             {activeTab === 'grammar' && (
               <GrammarMistakesTab

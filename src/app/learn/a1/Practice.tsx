@@ -32,7 +32,7 @@ function Check({ question, hint, seed, pass }: { question: Workshop['grammar']; 
   </div>;
 }
 
-type RecordBook = { draft: string; done: number[] };
+type RecordBook = { draft: string; done: number[]; revision?: number; synced?: boolean };
 const blank: RecordBook = { draft: '', done: [] };
 
 export default function Practice({ studentId }: { studentId?: string }) {
@@ -40,6 +40,9 @@ export default function Practice({ studentId }: { studentId?: string }) {
   const [step, go] = useState(0);
   const [book, update] = useState<Record<string, RecordBook>>({});
   const [storage, setStorage] = useState('Opening notebook…');
+  const [cloud, setCloud] = useState<Record<string, RecordBook>>({});
+  const [busy, setBusy] = useState(false);
+  const [notice, notify] = useState('');
   const key = courseStorageKey('a1-workshops-v1', DEFAULT_COURSE_ID, studentId);
   useEffect(() => {
     try {
@@ -50,21 +53,55 @@ export default function Practice({ studentId }: { studentId?: string }) {
         if (entry && (typeof entry.draft !== 'string' || !Array.isArray(entry.done))) throw Error();
       }
       update(saved);
-      setStorage('Saved on this device only');
+      setStorage(studentId ? 'Edits stay here until you save to your account.' : 'Saved on this device only');
     } catch { update({}); setStorage('Storage unavailable. Copy your work before leaving.'); }
   }, [key]);
+  useEffect(() => {
+    if (!studentId) return;
+    const controller = new AbortController();
+    fetch('/api/notebook', { headers: { 'X-Luna-Student-Id': studentId }, signal: controller.signal })
+      .then(async res => {
+        if (!res.ok) throw Error();
+        const rows: (RecordBook & { workshop: string })[] = await res.json();
+        if (!controller.signal.aborted) setCloud(Object.fromEntries(rows.map(row => [row.workshop, { ...row, synced: true }])));
+      }).catch(() => { if (!controller.signal.aborted) notify('Could not load account pages. Refresh to reconnect.'); });
+    return () => controller.abort();
+  }, [studentId]);
   const lesson = workshops[unit]!;
-  const page = book[lesson.id] ?? blank;
+  const merged = { ...cloud, ...book };
+  for (const [id, remote] of Object.entries(cloud)) {
+    if (book[id]?.synced && (remote.revision ?? 0) > (book[id]?.revision ?? 0)) merged[id] = remote;
+  }
+  const page = merged[lesson.id] ?? blank;
+  const remote = cloud[lesson.id];
+  const conflict = remote && (remote.revision ?? 0) > (page.revision ?? 0);
+  async function save() {
+    if (!studentId || busy) return;
+    setBusy(true);
+    try {
+      const res = await fetch('/api/notebook', { method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Luna-Student-Id': studentId },
+        body: JSON.stringify({ workshop: lesson.id, draft: page.draft, done: page.done, revision: page.revision ?? 0 }) });
+      if (res.status === 409) { notify('A newer page exists. Copy your edits and refresh to compare.'); return; }
+      if (!res.ok) throw Error();
+      const { revision } = await res.json();
+      const saved = { ...page, revision, synced: true };
+      setCloud(previous => ({ ...previous, [lesson.id]: saved }));
+      change(saved);
+      notify('');
+    } catch { notify('Account save failed. Check your connection and try again.'); }
+    finally { setBusy(false); }
+  }
   function change(entry: RecordBook) {
     const next = { ...book, [lesson.id]: entry };
     update(next);
     try {
       localStorage.setItem(key, JSON.stringify(next));
-      setStorage('Saved on this device only');
+      setStorage(studentId ? 'Device copy saved' : 'Saved on this device only');
     } catch { setStorage('Could not save. Copy your work before leaving.'); }
   }
   function pass() {
-    if (!page.done.includes(step)) change({ ...page, done: [...page.done, step] });
+    if (!page.done.includes(step)) change({ ...page, synced: false, done: [...page.done, step] });
   }
   function open(index: number) {
     select(index);
@@ -73,14 +110,24 @@ export default function Practice({ studentId }: { studentId?: string }) {
   const complete = page.done.includes(step);
   return <main className="mx-auto max-w-4xl space-y-5 px-4 py-7 text-slate-900">
     <div className="flex flex-wrap justify-between gap-2 text-sm"><Link className="font-bold text-teal-800 underline" href="/courses/luna-a1-a2">← My course</Link><span>{storage}</span></div>
-    <p className="font-bold uppercase tracking-widest text-teal-800">A1 · Ages 8–10 · {workshops.filter(w => book[w.id]?.done.length === 5).length} / {workshops.length} complete</p>
+    <p className="font-bold uppercase tracking-widest text-teal-800">A1 · Ages 8–10 · {workshops.filter(w => merged[w.id]?.done.length === 5).length} / {workshops.length} complete</p>
     <h1 className="text-3xl font-black sm:text-4xl">My English notebook</h1>
     <select aria-label="Choose a workshop" className="w-full rounded-xl border border-slate-400 bg-white p-3 text-lg font-bold" value={unit} onChange={event => open(Number(event.target.value))}>
-      {workshops.map((item, index) => <option key={item.id} value={index}>{index+1}. {item.title} ({book[item.id]?.done.length ?? 0}/5)</option>)}
+      {workshops.map((item, index) => <option key={item.id} value={index}>{index+1}. {item.title} ({merged[item.id]?.done.length ?? 0}/5)</option>)}
     </select>
     <nav aria-label="Practice skills" className="flex flex-wrap gap-2">{skills.map((skill,i) =>
       <button key={skill} aria-pressed={i === step} className={i === step ? primary : button} onClick={() => go(i)}>{page.done.includes(i) && '✓ '}{skill}</button>)}</nav>
-    <section className={panel} key={lesson.id + step}>
+    {studentId && <div className="space-y-2">
+      {notice && <p role="alert">{notice}</p>}
+      {conflict ? <details><summary>Compare newer account copy</summary>
+        <p className="whitespace-pre-wrap">{remote.draft}</p>
+        <p>{remote.done.map(i => skills[i]).join(', ')}</p>
+        <button className={button} onClick={() => change(remote)}>Replace device copy with account page</button>
+        <button className={button} onClick={() => change({ ...page, revision: remote.revision, synced: false })}>Keep my edits for the next save</button>
+      </details> : page.synced ? <span role="status">Saved to account</span> :
+        <button className={primary} disabled={busy || page === blank} onClick={save}>{busy ? 'Saving…' : 'Save this workshop to my account'}</button>}
+    </div>}
+    <fieldset disabled={busy} className={panel + ' min-w-0'} key={lesson.id + step}>
       <h2 className="text-2xl font-black">{lesson.title} · {skills[step]}</h2>
       {step === 0 && <Words lesson={lesson} pass={pass}/>}
       {step === 1 && <>
@@ -103,14 +150,14 @@ export default function Practice({ studentId }: { studentId?: string }) {
         <label className="block text-xl font-bold" htmlFor="draft">{lesson.task}</label>
         <p>Use pretend names. Leave out addresses and phone numbers.</p>
         <details><summary className="cursor-pointer font-bold text-teal-800">See an example</summary><p className="my-3">{lesson.model}</p><Listen value={lesson.model}/></details>
-        <textarea id="draft" className="w-full rounded-xl border border-slate-400 p-4 text-lg leading-9" rows={5} maxLength={800} value={page.draft} onChange={event => change({ draft: event.target.value, done: page.done.filter(i => i !== 4) })}/>
+        <textarea id="draft" className="w-full rounded-xl border border-slate-400 p-4 text-lg leading-9" rows={5} maxLength={800} value={page.draft} onChange={event => change({ ...page, synced: false, draft: event.target.value, done: page.done.filter(i => i !== 4) })}/>
         <p role="status">{page.draft.trim().split(/\s+/).filter(Boolean).length} words · {storage}</p>
         <p>Read your work aloud. Did you answer every part? Check capital letters, spaces and end marks.</p>
         {page.draft.trim() && <Listen value={page.draft}/>}
         <button className={button + ' disabled:opacity-50'} disabled={!/[a-z]/i.test(page.draft)} onClick={pass}>I checked my writing</button>
       </>}
       {complete && <p className="font-bold text-teal-800" role="status">{page.done.length === 5 ? 'All five skills finished!' : '✓ Practice finished'}</p>}
-    </section>
+    </fieldset>
     <div className="flex flex-wrap justify-between gap-3">
       <button className={button} onClick={() => step ? go(step-1) : open(Math.max(0,unit-1))} disabled={!step && !unit}>Back</button>
       {step < 4 ? <button className={primary} onClick={() => go(step+1)}>Next · {skills[step+1]} →</button> :
