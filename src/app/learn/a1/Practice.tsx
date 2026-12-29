@@ -1,0 +1,136 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { Volume2 } from 'lucide-react';
+import { workshops, type Workshop } from '@/content/courses/luna-a1-a2/workshops';
+import { useStudentPreferences } from '@/components/student/StudentPreferencesContext';
+import { courseStorageKey, DEFAULT_COURSE_ID } from '@/lib/course-navigation';
+
+const skills = ['Words', 'Grammar', 'Reading', 'Speaking', 'Writing'];
+const button = 'rounded-xl border border-teal-700 px-4 py-3 font-bold text-teal-900 hover:bg-teal-50';
+const primary = 'rounded-xl bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-900';
+const panel = 'space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8';
+
+function Listen({ value }: { value: string }) {
+  const { speak } = useStudentPreferences();
+  return <button type="button" aria-label={'Listen to ' + value} className="inline-flex items-center gap-2 rounded-xl bg-sky-100 p-3 font-bold text-sky-950" onClick={() => void speak(value)}><Volume2 size={18}/> Listen</button>;
+}
+
+function Check({ question, hint, seed, pass }: { question: Workshop['grammar']; hint: string; seed: number; pass: () => void }) {
+  const [choice, choose] = useState('');
+  const [prompt, answer, other] = question;
+  const options = seed % 2 ? [other, answer] : [answer, other];
+  return <div className="space-y-3">
+    <h3 className="text-xl font-bold">{prompt}</h3>
+    <div className="flex flex-wrap gap-3">{options.map(option =>
+      <button key={option} className={choice === option ? primary : button} onClick={() => {
+        choose(option);
+        if (option === answer) pass();
+      }}>{option}</button>)}</div>
+    <p role="status">{choice && (choice === answer ? 'Well done! ' + prompt.replace('___', answer) + (prompt.includes('___') ? '' : ' ' + answer) : hint)}</p>
+  </div>;
+}
+
+type RecordBook = { draft: string; done: number[] };
+const blank: RecordBook = { draft: '', done: [] };
+
+export default function Practice({ studentId }: { studentId?: string }) {
+  const [unit, select] = useState(0);
+  const [step, go] = useState(0);
+  const [book, update] = useState<Record<string, RecordBook>>({});
+  const [storage, setStorage] = useState('Opening notebook…');
+  const key = courseStorageKey('a1-workshops-v1', DEFAULT_COURSE_ID, studentId);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw Error();
+      for (const lesson of workshops) {
+        const entry = saved[lesson.id];
+        if (entry && (typeof entry.draft !== 'string' || !Array.isArray(entry.done))) throw Error();
+      }
+      update(saved);
+      setStorage('Saved on this device only');
+    } catch { update({}); setStorage('Storage unavailable. Copy your work before leaving.'); }
+  }, [key]);
+  const lesson = workshops[unit]!;
+  const page = book[lesson.id] ?? blank;
+  function change(entry: RecordBook) {
+    const next = { ...book, [lesson.id]: entry };
+    update(next);
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+      setStorage('Saved on this device only');
+    } catch { setStorage('Could not save. Copy your work before leaving.'); }
+  }
+  function pass() {
+    if (!page.done.includes(step)) change({ ...page, done: [...page.done, step] });
+  }
+  function open(index: number) {
+    select(index);
+    go(0);
+  }
+  const complete = page.done.includes(step);
+  return <main className="mx-auto max-w-4xl space-y-5 px-4 py-7 text-slate-900">
+    <div className="flex flex-wrap justify-between gap-2 text-sm"><Link className="font-bold text-teal-800 underline" href="/courses/luna-a1-a2">← My course</Link><span>{storage}</span></div>
+    <p className="font-bold uppercase tracking-widest text-teal-800">A1 · Ages 8–10 · {workshops.filter(w => book[w.id]?.done.length === 5).length} / {workshops.length} complete</p>
+    <h1 className="text-3xl font-black sm:text-4xl">My English notebook</h1>
+    <select aria-label="Choose a workshop" className="w-full rounded-xl border border-slate-400 bg-white p-3 text-lg font-bold" value={unit} onChange={event => open(Number(event.target.value))}>
+      {workshops.map((item, index) => <option key={item.id} value={index}>{index+1}. {item.title} ({book[item.id]?.done.length ?? 0}/5)</option>)}
+    </select>
+    <nav aria-label="Practice skills" className="flex flex-wrap gap-2">{skills.map((skill,i) =>
+      <button key={skill} aria-pressed={i === step} className={i === step ? primary : button} onClick={() => go(i)}>{page.done.includes(i) && '✓ '}{skill}</button>)}</nav>
+    <section className={panel} key={lesson.id + step}>
+      <h2 className="text-2xl font-black">{lesson.title} · {skills[step]}</h2>
+      {step === 0 && <Words lesson={lesson} pass={pass}/>}
+      {step === 1 && <>
+        <p className="rounded-xl bg-amber-50 p-4 text-lg">{lesson.rule}</p>
+        <Check question={lesson.grammar} seed={unit} hint={'Try again. ' + lesson.rule} pass={pass}/>
+      </>}
+      {step === 2 && <>
+        <p className="text-xl leading-loose">{lesson.story}</p><Listen value={lesson.story}/>
+        <Check question={lesson.reading} seed={unit + 1} hint="Read it again. Find the sentence that gives you a clue." pass={pass}/>
+      </>}
+      {step === 3 && <>
+        <p>Listen, then answer out loud. Try it with a partner and swap roles.</p>
+        <p className="rounded-2xl bg-sky-50 p-4 text-xl font-bold">{lesson.talk}</p>
+        <Listen value={lesson.talk}/>
+        <details><summary className="cursor-pointer font-bold text-teal-800">Show a sample answer</summary><p className="my-3 text-lg">{lesson.reply}</p><Listen value={lesson.reply}/></details>
+        <p>Change one detail. Ask your partner a question, too.</p>
+        <button className={button} onClick={pass}>I said my own answer</button>
+      </>}
+      {step === 4 && <>
+        <label className="block text-xl font-bold" htmlFor="draft">{lesson.task}</label>
+        <p>Use pretend names. Leave out addresses and phone numbers.</p>
+        <details><summary className="cursor-pointer font-bold text-teal-800">See an example</summary><p className="my-3">{lesson.model}</p><Listen value={lesson.model}/></details>
+        <textarea id="draft" className="w-full rounded-xl border border-slate-400 p-4 text-lg leading-9" rows={5} maxLength={800} value={page.draft} onChange={event => change({ draft: event.target.value, done: page.done.filter(i => i !== 4) })}/>
+        <p role="status">{page.draft.trim().split(/\s+/).filter(Boolean).length} words · {storage}</p>
+        <p>Read your work aloud. Did you answer every part? Check capital letters, spaces and end marks.</p>
+        {page.draft.trim() && <Listen value={page.draft}/>}
+        <button className={button + ' disabled:opacity-50'} disabled={!/[a-z]/i.test(page.draft)} onClick={pass}>I checked my writing</button>
+      </>}
+      {complete && <p className="font-bold text-teal-800" role="status">{page.done.length === 5 ? 'All five skills finished!' : '✓ Practice finished'}</p>}
+    </section>
+    <div className="flex flex-wrap justify-between gap-3">
+      <button className={button} onClick={() => step ? go(step-1) : open(Math.max(0,unit-1))} disabled={!step && !unit}>Back</button>
+      {step < 4 ? <button className={primary} onClick={() => go(step+1)}>Next · {skills[step+1]} →</button> :
+        unit < workshops.length-1 ? <button className={primary} onClick={() => open(unit+1)}>Next workshop →</button> : <Link href="/courses" className={primary}>My courses</Link>}
+    </div>
+  </main>;
+}
+
+function Words({ lesson, pass }: { lesson: Workshop; pass: () => void }) {
+  const [index, setIndex] = useState(0);
+  const [show, reveal] = useState(false);
+  const word = lesson.words[index];
+  return <>
+    <p>Listen and repeat. Tap a word to see its Turkish meaning. Then try the challenge.</p>
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{lesson.words.map(([en,tr]) =>
+      <details key={en} className="rounded-xl bg-teal-50 p-3"><summary className="cursor-pointer text-lg font-bold">{en}</summary><p className="my-2">{tr}</p><Listen value={en}/></details>)}</div>
+    {!show ? <button className={primary} onClick={() => reveal(true)}>Start word challenge</button> : word ?
+      <Check key={index} question={['Find the English word for “'+word[1]+'”',word[0],lesson.words[(index+3)%lesson.words.length]![0]]} seed={index+lesson.title.length} hint="Look at the word cards above and try again." pass={() => {
+        if (index+1 === lesson.words.length) pass();
+        setIndex(index+1);
+      }}/> : <button className={button} onClick={() => setIndex(0)}>Try the words again</button>}
+  </>;
+}

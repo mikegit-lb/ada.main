@@ -1,0 +1,19 @@
+# A1 notebook for ages 8–10
+
+Open /learn/a1 from Home or the Luna course. This is a practice sequence aligned with familiar A1 situations, not an exam or an official word list. Use the existing grammar map, word garden and speaking studio for longer practice.
+
+| Workshops | Children can | Language |
+| --- | --- | --- |
+| 1–5 | Introduce and spell a name, say an age, label colours and shapes, follow classroom directions | be, articles, plurals, commands |
+| 6–11 | Identify people and belongings, describe a body, home, location and animal abilities | possessives, demonstratives, have got, there is/are, position, can |
+| 12–17 | Plan a lunch, check prices, describe routines, read times and write invitations | quantities, present simple, questions, days, months, ordinals |
+| 18–20 | Report weather and actions, compare habits with now, talk about interests | present continuous, frequency, like + ing |
+| 21–25 | Follow a route, take a bus, order food, describe a job, ask for help | instructions, question words, polite requests, adverbs, reasons |
+| 26–29 | Share belongings, compare animals, explain park rules, describe a past event | pronouns, comparisons, must, was/were |
+| 30–34 | Retell a mystery, write a postcard, solve a riddle, make plans and introduce someone | past verbs, going to, indefinite pronouns, suggestions, linking ideas |
+
+Use one workshop across two short sessions. First model the words and rule, then read the passage together. Ask the learner to point to evidence for the answer. In the second session, swap dialogue roles, change a detail and write without looking at the model. For beginners accept labels or a sentence frame. For confident writers add a reason or a second sentence.
+
+After each group, revisit three words and one question from an earlier group without showing the answers. Ask the child to make a new message using those words. Mark each skill as independent, with a prompt or needs another try. Check meaning before correcting one language point. Speaking and writing checkmarks are self-reports, not assessed scores.
+
+Drafts and ticks stay in browser storage, separately keyed by student and workshop. Demo users on one browser share a notebook. Use invented details. No notebook scores go to the adult dashboard.
