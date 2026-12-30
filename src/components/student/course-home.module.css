@@ -1,0 +1,48 @@
+.page{background:#faf9f6;min-height:100vh;color:#262142;font-family:var(--font-body),system-ui,sans-serif;padding-bottom:60px}
+.page header{background:white;border-bottom:1px solid #e4e0ea}
+.bar,.page main{max-width:1080px;margin:auto;padding:0 28px}
+.bar,.brand,.page nav,.page nav a,.account,.heading,.hero,.progress,.cta,.rows a,.grid button,.library a,.assign{display:flex;align-items:center;gap:12px}
+.bar,.heading,.hero,.library a{justify-content:space-between}
+.bar{min-height:76px;font-weight:750}
+.brand{font-size:19px;letter-spacing:-.04em;gap:6px}
+.page nav a,.account{font-size:15px;gap:7px;padding:11px 16px;border-radius:12px}
+.page nav a[aria-current],.page nav a:hover,.grid button[aria-pressed=true]{background:#eae4ff;color:#502da8}
+.page svg[stroke]{width:19px;height:19px;flex:none}
+.page h1{font-weight:850;letter-spacing:-.04em;font-size:32px;margin:26px 0 18px}
+.heading a,.next,.account,.assign a{color:#5838ad;font-size:14px;font-weight:750}
+.hero{background:#eae5ff;border-radius:25px;padding:28px 40px;overflow:hidden;position:relative}
+.hero strong{font-size:12px;color:#5d40a6;letter-spacing:.08em}
+.hero h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.18;font-weight:900;margin:7px 0}
+.hero p{font-size:16px;color:#52496d}
+.cta{background:#5432ad;color:white;padding:13px 20px;width:fit-content;border-radius:14px;margin-top:20px;font-weight:750;box-shadow:0 3px #392177}
+.cta:hover{background:#41228e}
+.art{position:relative;margin-right:7%;background:#fff5cd;border-radius:50%;transform:rotate(6deg)}
+.art svg[stroke]{position:absolute;fill:#ffce54;stroke:#51368c;width:32px;height:32px;left:-35px;top:17%}
+.art svg[stroke]:last-child{left:103%;top:67%;width:24px}
+.progress{margin:20px 2px 30px;font-size:14px}
+.progress progress{appearance:none;border:0;border-radius:12px;background:#e8e4ee;height:10px;flex:1;min-width:0;overflow:hidden}
+.progress progress::-webkit-progress-bar{background:#e8e4ee}
+.progress progress::-webkit-progress-value{background:#168571;border-radius:12px}
+.grid{display:grid;grid-template-columns:30% 1fr;gap:38px}
+.grid h2{font-weight:850;font-size:21px;margin-bottom:14px;letter-spacing:-.02em}
+.grid small,.library small{color:#68627d;font-size:14px;font-weight:500;letter-spacing:0}
+.grid h2 small{margin-left:7px}
+.grid button{cursor:pointer;font-weight:700;text-align:left;border-radius:12px;width:100%;padding:10px 12px;font-size:15px}
+.grid button:hover,.rows a:hover,.library a:hover{background:#f3efff}
+.grid b{width:32px;height:32px;background:white;display:grid;place-items:center;border-radius:10px;font-size:14px;flex:none}
+.grid select{display:none}
+.rows,.library a,.assign{background:white;border-radius:18px;border:1px solid #e4e0ec;overflow:hidden}
+.rows a{padding:17px 21px;font-size:17px;font-weight:750;gap:16px}
+.rows a+a{border-top:1px solid #efecf4}
+.rows a[aria-current]{box-shadow:inset 4px 0 #714ad3;background:#f6f3ff}
+.rows b{width:40px;height:40px;background:#f0eef7;color:#554979}
+.rows a[aria-current] b{color:white;background:#6341be}
+.rows span{flex:1}
+.rows span small,.library small{display:block;margin-top:2px}
+.grid .next{justify-content:flex-end;margin-top:10px}
+.library{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.library a,.assign{padding:24px;font-size:19px;font-weight:800}
+.assign{font-size:16px;margin-bottom:20px;flex-wrap:wrap}
+@media(max-width:760px){
+.bar,.page main{padding:0 16px}.bar{flex-wrap:wrap;padding-block:8px;gap:5px}.page nav{order:3;width:100%;justify-content:space-between;gap:2px}.page nav a{font-size:14px;padding:10px 8px;gap:4px}.account{max-width:45%;overflow-wrap:anywhere;padding:6px}.heading{gap:5px}.heading a{font-size:12px;text-align:right}.page h1{font-size:23px;margin:18px 0}.hero{padding:20px}.hero h2{max-width:80%;font-size:26px}.hero strong{font-size:10px}.hero p{font-size:14px}.art{position:absolute;right:12px;bottom:15px;margin:0}.art>svg{width:72px;height:72px}.art svg[stroke]{display:none}.cta{font-size:14px;padding:12px}.grid,.library{grid-template-columns:1fr;gap:16px}.grid aside button,.grid aside h2{display:none}.grid select{display:block;width:100%;padding:12px;background:white;border:1px solid #cfc9de;border-radius:12px;font-weight:700}.progress{margin:16px 0 20px}.rows a{padding:13px 10px;gap:9px;font-size:16px}.rows small{font-size:12px}.grid h2{font-size:19px}.grid h2 small{font-size:13px}}
+@media(max-width:380px){.art{display:none}.hero h2{max-width:none}.page nav svg[stroke]{display:none}}

@@ -25,7 +25,7 @@ export default function Songs() {
   }
   return <main className={s.page}>
     <div className={s.wrap}>
-      <Link href="/explore">← All activities · Tüm etkinlikler</Link>
+      <Link href="/explore">← My course · Kursum</Link>
       <h1>Sing along <span>Birlikte söyle</span></h1>
       <nav aria-label="Choose a song">
         <button aria-label="Previous song" onClick={()=>choose((index+songs.length-1)%songs.length)}>←</button>

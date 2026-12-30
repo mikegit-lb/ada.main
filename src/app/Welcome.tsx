@@ -26,7 +26,7 @@ export default function Welcome({ adult }: { adult: boolean }) {
           <div className={s.actions}>
             <Link className={s.ink} href={adult ? '/dashboard' : '/learn/a1'}>{adult ? 'Open dashboard · Panele git' : 'Try a lesson · Dersi dene'} <ArrowUpRight size={18}/></Link>
             <Link href="/learn/songs">♫ Sing along · Birlikte söyle</Link>
-            {!adult && <Link href="/explore">All activities · Tüm etkinlikler</Link>}
+            {!adult && <Link href="/explore">Course outline · Ders planı</Link>}
           </div>
         </div>
         <div className={s.art} aria-hidden="true">

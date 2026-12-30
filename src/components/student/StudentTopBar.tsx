@@ -48,7 +48,7 @@ export function StudentTopBar({
         {/* Brand + Primary Skill Nav Links */}
         <div className="flex shrink-0 items-center gap-gutter-md">
           <Link
-            href={courseId === 'luna-a1-a2' ? '/' : `/courses/${encodeURIComponent(courseId)}`}
+            href={courseId === 'luna-a1-a2' ? '/explore' : `/courses/${encodeURIComponent(courseId)}`}
             className="flex shrink-0 items-center gap-gutter-sm rounded-md focus-visible:outline-2 focus-visible:outline-light-primary"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-light-primary text-light-on-primary md:h-10 md:w-10">

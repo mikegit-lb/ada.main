@@ -23,6 +23,7 @@ import {
 import type { DailyQuestTask } from '@/lib/gamification';
 import { MailboxModal, type MailboxCheerNote } from './MailboxModal';
 import { useStudentPreferences } from './StudentPreferencesContext';
+import { CourseHome } from './CourseHome';
 import { StudentTopBar } from './StudentTopBar';
 
 export interface RewardMilestonePreview {
@@ -1046,8 +1047,9 @@ interface TodayApiPayload {
   totalStarsEarned?: number;
 }
 
-export function StudentHomeShell() {
+export function StudentHomeShell({studentId,name,tab,activities=false}: {studentId?:string;name?:string;tab?:string;activities?:boolean}) {
   const [isDemo, setIsDemo] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
   const [stars, setStars] = useState(0);
   const [totalStarsEarned, setTotalStarsEarned] = useState(0);
   const [streakDays, setStreakDays] = useState(0);
@@ -1064,6 +1066,7 @@ export function StudentHomeShell() {
     let cancelled = false;
     fetch('/api/student/today')
       .then(async (res) => {
+        if (res.status === 403 && studentId && !cancelled) setUnavailable(true);
         if (!res.ok) return null;
         return (await res.json()) as TodayApiPayload;
       })
@@ -1097,6 +1100,8 @@ export function StudentHomeShell() {
     };
   }, []);
 
+  if (unavailable) return <main className="mx-auto max-w-xl p-8"><h1 className="text-2xl font-bold">My courses · Kurslarım</h1><Link className="underline" href="/courses">Choose an enrolled course · Kayıtlı olduğun kursu seç</Link></main>;
+  if (!activities) return <CourseHome key={studentId || 'demo'} studentId={studentId} name={name} tab={tab} tasks={todayTasks}/>;
   return (
     <div className="flex min-h-screen flex-col">
       <StudentTopBar

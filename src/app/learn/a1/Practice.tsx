@@ -42,9 +42,9 @@ function Check({ question, hint, seed, pass }: { question: Workshop['grammar']; 
 type RecordBook = { draft: string; done: number[]; revision?: number; synced?: boolean };
 const blank: RecordBook = { draft: '', done: [] };
 
-export default function Practice({ studentId }: { studentId?: string }) {
-  const [unit, select] = useState(0);
-  const [step, go] = useState(0);
+export default function Practice({ studentId, initialUnit=0, initialStep=0 }: { studentId?: string; initialUnit?: number; initialStep?: number }) {
+  const [unit, select] = useState(workshops[initialUnit] ? initialUnit : 0);
+  const [step, go] = useState(skills[initialStep] ? initialStep : 0);
   const [book, update] = useState<Record<string, RecordBook>>({});
   const [storage, setStorage] = useState('Opening notebook…');
   const [cloud, setCloud] = useState<Record<string, RecordBook>>({});
@@ -74,6 +74,9 @@ export default function Practice({ studentId }: { studentId?: string }) {
       }).catch(() => { if (!controller.signal.aborted) notify('Could not load account pages. Refresh to reconnect.'); });
     return () => controller.abort();
   }, [studentId]);
+  useEffect(() => {
+    try { localStorage.setItem(key+':lesson',String(unit)); } catch { /* Optional bookmark */ }
+  }, [key,unit]);
   const lesson = workshops[unit]!;
   const merged = { ...cloud, ...book };
   for (const [id, remote] of Object.entries(cloud)) {
@@ -116,10 +119,10 @@ export default function Practice({ studentId }: { studentId?: string }) {
   }
   const complete = page.done.includes(step);
   return <main className="mx-auto max-w-4xl space-y-5 px-4 py-7 text-slate-900">
-    <div className="flex flex-wrap justify-between gap-2 text-sm"><Link className="font-bold text-teal-800 underline" href="/courses/luna-a1-a2">← My course</Link><Link href={`/learn/songs#${unit+1}`} className="font-bold text-violet-800">♫ Sing along · Birlikte söyle</Link>
+    <div className="flex flex-wrap justify-between gap-2 text-sm"><Link className="font-bold text-teal-800 underline" href="/explore">← My course · Kursum</Link><Link href={`/learn/songs#${unit+1}`} className="font-bold text-violet-800">♫ Sing along · Birlikte söyle</Link>
             <span>{storage}</span></div>
     <p className="font-bold uppercase tracking-widest text-teal-800">A1 · Ages 8–10 · {workshops.filter(w => merged[w.id]?.done.length === 5).length} / {workshops.length} complete</p>
-    <h1 className="text-3xl font-black sm:text-4xl">My English notebook</h1>
+    <h1 className="text-3xl font-black sm:text-4xl">Unit {Math.floor(unit/5)+1} · Lesson {unit+1}</h1>
     <select aria-label="Choose a workshop" className="w-full rounded-xl border border-slate-400 bg-white p-3 text-lg font-bold" value={unit} onChange={event => open(Number(event.target.value))}>
       {workshops.map((item, index) => <option key={item.id} value={index}>{index+1}. {item.title} ({merged[item.id]?.done.length ?? 0}/5)</option>)}
     </select>
@@ -170,7 +173,7 @@ export default function Practice({ studentId }: { studentId?: string }) {
     <div className="flex flex-wrap justify-between gap-3">
       <button className={button} onClick={() => step ? go(step-1) : open(Math.max(0,unit-1))} disabled={!step && !unit}>Back</button>
       {step < 4 ? <button className={primary} onClick={() => go(step+1)}>Next · {skills[step+1]} →</button> :
-        unit < workshops.length-1 ? <button className={primary} onClick={() => open(unit+1)}>Next workshop →</button> : <Link href="/courses" className={primary}>My courses</Link>}
+        unit < workshops.length-1 ? <button className={primary} onClick={() => open(unit+1)}>Next lesson →</button> : <Link href="/explore" className={primary}>My course</Link>}
     </div>
   </main>;
 }

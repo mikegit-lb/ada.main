@@ -160,11 +160,11 @@ export function SkillWorkspaceShell({
           <div className="flex flex-col gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md">
             <div className="flex items-center justify-between pb-gutter-xs">
               <Link
-                href={courseId === 'luna-a1-a2' ? '/' : `/courses/${encodeURIComponent(courseId)}`}
+                href={courseId === 'luna-a1-a2' ? '/explore' : `/courses/${encodeURIComponent(courseId)}`}
                 className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface transition-colors hover:bg-light-surface-container-high"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>All Skills</span>
+                <span>My course</span>
               </Link>
               <span className="font-mono text-mono-sm text-light-primary">
                 A1–A2
@@ -233,11 +233,11 @@ export function SkillWorkspaceShell({
                 {badgeText}
               </span>
               <Link
-                href={courseId === 'luna-a1-a2' ? '/' : `/courses/${encodeURIComponent(courseId)}`}
+                href={courseId === 'luna-a1-a2' ? '/explore' : `/courses/${encodeURIComponent(courseId)}`}
                 className="inline-flex items-center gap-1 rounded-full bg-light-surface-container px-3 py-1 font-label text-label-sm text-light-on-surface lg:hidden"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>All Skills</span>
+                <span>My course</span>
               </Link>
             </div>
             <h1 className="font-headline text-headline-md text-balance text-light-on-surface md:text-headline-lg">

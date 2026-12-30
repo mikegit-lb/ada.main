@@ -5,5 +5,5 @@ import Welcome from './Welcome';
 
 export default async function HomePage() {
   const actor = await getCurrentActor();
-  return actor?.kind === 'student' ? <StudentHomeShell /> : <Welcome adult={actor?.kind === 'adult'} />;
+  return actor?.kind === 'student' ? <StudentHomeShell studentId={actor.studentId} name={actor.displayName}/> : <Welcome adult={actor?.kind === 'adult'} />;
 }
