@@ -7,7 +7,7 @@ import s from './welcome.module.css';
 const roles = [
   {name:'Parent', tr:'Veli', icon:Heart, path:'parent', description:'Create a child profile, choose courses and follow progress.', help:'Çocuğunuz için profil oluşturun, ders seçin ve gelişimini izleyin.', action:'Sign up', label:'Kayıt ol'},
   {name:'Student', tr:'Öğrenci', icon:Pencil, path:'student', description:'Use your student code and four-digit PIN. No email needed.', help:'Velinden veya öğretmeninden aldığın öğrenci kodu ve dört haneli PIN ile gir.', action:'Get started', label:'Nasıl başlarım?'},
-  {name:'Teacher', tr:'Öğretmen', icon:GraduationCap, path:'teacher', description:'Assign topics and review recordings. New teachers need an invite.', help:'Konu atayın ve ses kayıtlarına geri bildirim verin. Kayıt için davet kodu gerekir.', action:'Join with invite', label:'Davetle katıl'},
+  {name:'Teacher', tr:'Öğretmen', icon:GraduationCap, path:'teacher', description:'Assign topics and review recordings. Invite parents to track progress.', help:'Konu atayın ve ses kayıtlarına geri bildirim verin. Velileri davet edin.', action:'Teacher setup', label:'Öğretmen kurulumu'},
 ];
 
 export default function Welcome({ adult }: { adult: boolean }) {

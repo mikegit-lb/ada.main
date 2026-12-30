@@ -364,8 +364,8 @@ function generateStudentCode(displayName: string): string {
 }
 
 function generateInviteCode(): string {
-  const raw = randomBytes(5).toString('hex').toUpperCase();
-  return `LUNA-${raw.slice(0, 6)}`;
+  const raw = randomBytes(12).toString('hex').toUpperCase();
+  return `LUNA-${raw}`;
 }
 
 // ── 1. Student Listing & Creation ────────────────────────────────────────────
@@ -1343,6 +1343,9 @@ export async function createAdultInviteCode(
   }
 
   const { studentId, role } = parsed.data;
+  if (process.env.PRIMARY_TEACHER_SETUP?.trim() && (adult.role !== 'teacher' || role !== 'parent')) {
+    throw new DashboardError(403, 'Only the teacher can invite parents.');
+  }
   await assertCanAccessStudent(db, adult, studentId);
 
   const code = generateInviteCode();

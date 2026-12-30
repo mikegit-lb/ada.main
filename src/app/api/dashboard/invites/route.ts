@@ -1,3 +1,4 @@
+import { linkParent } from '@/lib/auth/pairing-service';
 import { NextResponse } from 'next/server';
 import { getDb } from '@/db';
 import { AuthError, canPerformAction, requireAdult } from '@/lib/auth/rbac';
@@ -38,5 +39,17 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
     console.error('POST /api/dashboard/invites failed:', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: Request) {
+  const db = getDb();
+  const body = await request.json().catch(() => null);
+  try {
+    const studentId = await linkParent(db, await getCurrentActor(db), body?.code);
+    return NextResponse.json({ studentId });
+  } catch (error) {
+    if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status });
+    return NextResponse.json({ error: 'Unable to link student.' }, { status: 500 });
   }
 }

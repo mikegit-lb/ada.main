@@ -58,11 +58,34 @@ export interface AdultRegistrationResult {
 }
 
 const parentRegistrationSchema = registerAdultSchema.pick({
-  email: true, password: true, displayName: true,
+  email: true, password: true, displayName: true, inviteCode: true,
 });
 const teacherRegistrationSchema = parentRegistrationSchema.extend({
   inviteCode: z.string().trim().min(1),
 });
+
+async function redeemInvitation(tx: DbClient, code: string, role: AdultRole, now: Date) {
+  const [invite] = await tx.update(inviteCodes).set({ usedAt: now }).where(and(
+    eq(inviteCodes.code, code), eq(inviteCodes.role, role),
+    isNull(inviteCodes.usedAt), gt(inviteCodes.expiresAt, now),
+  )).returning({ role: inviteCodes.role, studentId: inviteCodes.studentId });
+  if (!invite?.studentId) throw new AuthError(403, 'Invalid, expired or used invitation.');
+  return invite.studentId;
+}
+
+export async function linkParent(db: DbClient, actor: AuthActor | null, input: unknown) {
+  const adult = requireAdult(actor);
+  if (adult.role !== 'parent') throw new AuthError(403, 'Parent account required');
+  const code = z.string().trim().min(1).safeParse(input);
+  if (!code.success) throw new AuthError(400, 'Enter the parent invitation code.');
+  return db.transaction(async tx => {
+    const studentId = await redeemInvitation(tx, code.data, 'parent', new Date());
+    await tx.insert(studentGuardians).values({
+      userId: adult.userId, studentId, relationship: 'parent',
+    }).onConflictDoNothing();
+    return studentId;
+  });
+}
 
 async function createRoleAccount(
   db: DbClient,
@@ -76,21 +99,20 @@ async function createRoleAccount(
   }
   const { email, displayName, password } = parsed.data;
   const normalizedEmail = email.toLowerCase();
+  const setup = process.env.PRIMARY_TEACHER_SETUP?.trim();
+  const [owner, secret] = setup?.split(':') ?? [];
+  const reserved = owner === hashToken(normalizedEmail);
+  const code = parsed.data.inviteCode;
+  if (setup && (role === 'teacher' || reserved) &&
+      !(role === 'teacher' && reserved && code && secretsMatch(hashToken(code), secret))) {
+    throw new AuthError(403, 'Check the teacher email and private setup code.');
+  }
   const passwordHash = await hashSecret(password);
 
   return db.transaction(async (tx) => {
     let studentId: string | null = null;
-    if (role === 'teacher') {
-      const inviteCode = 'inviteCode' in parsed.data && typeof parsed.data.inviteCode === 'string'
-        ? parsed.data.inviteCode : '';
-      const [invite] = await tx.update(inviteCodes).set({ usedAt: now }).where(and(
-        eq(inviteCodes.code, inviteCode),
-        eq(inviteCodes.role, 'teacher'),
-        isNull(inviteCodes.usedAt),
-        gt(inviteCodes.expiresAt, now),
-      )).returning({ role: inviteCodes.role, studentId: inviteCodes.studentId });
-      if (!invite) throw new AuthError(403, 'Invalid, expired, or already used teacher invite');
-      studentId = invite.studentId;
+    if (code && !(setup && role === 'teacher')) {
+      studentId = await redeemInvitation(tx, code, role, now);
     }
 
     const [user] = await tx.insert(users).values({
@@ -137,6 +159,9 @@ export async function registerAdult(
   rawToken: string;
   expiresAt: Date;
 }> {
+  if (process.env.PRIMARY_TEACHER_SETUP?.trim()) {
+    throw new AuthError(403, 'Use the parent or teacher signup page.');
+  }
   const parsed = registerAdultSchema.safeParse(rawInput);
   if (!parsed.success) {
     throw new AuthError(400, parsed.error.issues[0]?.message ?? 'Invalid registration payload');

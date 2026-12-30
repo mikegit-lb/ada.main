@@ -308,7 +308,7 @@ describe('Phase 4 Task 2: Dashboard Mutations (Delta-Safe Feedback, Focus, Rewar
       { studentId: created.studentId, role: 'teacher' },
       now,
     );
-    expect(invite.code).toMatch(/^LUNA-[A-F0-9]{6}$/);
+    expect(invite.code).toMatch(/^LUNA-[A-F0-9]{24}$/);
     expect(invite.expiresAt.getTime() - now.getTime()).toBe(7 * 24 * 60 * 60 * 1000);
     expect(insertedInvites).toHaveLength(1);
 

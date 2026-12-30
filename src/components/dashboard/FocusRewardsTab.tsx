@@ -43,9 +43,7 @@ export function FocusRewardsTab({
   const [newPin, setNewPin] = useState('');
   const [pinMsg, setPinMsg] = useState<string | null>(null);
 
-  // Invite code state
-  const [inviteRole, setInviteRole] = useState<'parent' | 'teacher'>('parent');
-  const [inviteCode, setInviteCode] = useState<string | null>(null);
+
 
   // Add student state
   const [newStudentName, setNewStudentName] = useState('');
@@ -175,17 +173,6 @@ export function FocusRewardsTab({
     }
     setNewPin('');
     setPinMsg('4-digit PIN updated!');
-  };
-
-  const handleCreateInvite = async () => {
-    const res = await fetch('/api/dashboard/invites', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ studentId, role: inviteRole }),
-    });
-    if (!res.ok) return;
-    const data = (await res.json()) as { code: string };
-    setInviteCode(data.code);
   };
 
   const handleCreateStudent = async (e: React.FormEvent) => {
@@ -457,35 +444,6 @@ export function FocusRewardsTab({
               Print Progress Report
             </button>
           </div>
-        </div>
-
-        <div className="border-t border-slate-100 pt-4">
-          <h4 className="text-sm font-semibold text-slate-900">
-            Invite Another Parent or Teacher (7-Day Code)
-          </h4>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Invite role"
-              value={inviteRole}
-              onChange={(e) => setInviteRole(e.target.value as 'parent' | 'teacher')}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-            >
-              <option value="parent">Parent</option>
-              <option value="teacher">Teacher</option>
-            </select>
-            <button
-              type="button"
-              onClick={() => void handleCreateInvite()}
-              className="rounded-lg bg-slate-800 px-4 py-1.5 text-xs font-semibold text-white hover:bg-slate-900"
-            >
-              Create Invite Code
-            </button>
-          </div>
-          {inviteCode && (
-            <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800">
-              Single-use invite code: <strong>{inviteCode}</strong> (valid 7 days)
-            </p>
-          )}
         </div>
 
         <form

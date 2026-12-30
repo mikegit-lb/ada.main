@@ -41,6 +41,43 @@ const TABS: ReadonlyArray<{ id: DashboardTabId; label: string }> = [
   { id: 'focus', label: 'Focus & Rewards' },
 ];
 
+function FamilyAccess({ student }: { student?: StudentSummary }) {
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  return <form className="mb-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950"
+    onSubmit={async event => {
+      event.preventDefault();
+      const code = new FormData(event.currentTarget).get('code');
+      setBusy(true);
+      setMessage('');
+      try {
+        const response = await fetch('/api/dashboard/invites', {
+          method: student ? 'POST' : 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(student ? { studentId: student.id, role: 'parent' } : { code }),
+        });
+        const data = await response.json();
+        if (!response.ok) setMessage(data.error || 'Please try again.');
+        else if (student) setMessage(data.code);
+        else window.location.reload();
+      } catch { setMessage('Connection failed. Please try again.'); }
+      finally { setBusy(false); }
+    }}>
+    {student ? <>
+      <strong>Invite a parent for {student.displayName} · Veli davet et</strong>
+      <p>Share this single-use code privately with their parent. It expires in 7 days.</p>
+      <p lang="tr">Veli bu kodu kayıt sırasında veya panelinde kullanabilir. Kod 7 gün geçerlidir.</p>
+    </> : <label className="block font-bold">Link an existing student · Çocuğunuzu bağlayın
+      <input className="mt-2 block w-full max-w-sm rounded-lg border bg-white p-2 font-normal" name="code"
+        placeholder="Teacher’s invitation · Veli davet kodu" required />
+    </label>}
+    <button disabled={busy} className="mt-2 rounded-lg bg-indigo-700 px-4 py-2 font-bold text-white">
+      {student ? 'Create invite code · Kod oluştur' : 'Link student · Bağla'}
+    </button>
+    <output className="mt-2 block break-all font-mono font-bold">{message}</output>
+  </form>;
+}
+
 function NotebookSummary({ studentId }: { studentId: string }) {
   const [summary, setSummary] = useState<{ finished: number; total: number; skills: number[] }>();
   const [failed, setFailed] = useState(false);
@@ -304,6 +341,8 @@ export function DashboardClient({
 
       {/* Main Content */}
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 print:hidden">
+        {adult.role === 'parent' ? <FamilyAccess /> : studentsList.filter(st => st.id === selectedStudentId).map(st =>
+          <FamilyAccess key={st.id} student={st} />)}
         {studentsList.length > 0 && availableCourses.some(course => !enrolledIds.includes(course.id)) && <div className="mb-4 flex flex-wrap gap-2 rounded-xl border bg-white p-3">
           <select aria-label="Course to add" value={courseToAdd} onChange={event => setCourseToAdd(event.target.value)} className="rounded border px-2 py-1"><option value="">Choose a course</option>{availableCourses.filter(course => !enrolledIds.includes(course.id)).map(course => <option key={course.id} value={course.id}>{course.titleEn}</option>)}</select>
           <button type="button" disabled={!courseToAdd} onClick={() => void handleEnroll()} className="rounded bg-indigo-700 px-3 py-1 font-semibold text-white disabled:opacity-50">Add course</button>
