@@ -54,7 +54,7 @@ function Player({index}: {index: number}) {
   const [time, tick] = useState(0);
   const [error, fail] = useState(false);
   const {row, word} = cue(time, song, voice);
-  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3';
+  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3?v=2';
 
   useEffect(() => {
     const audio = player.current!;
@@ -86,7 +86,7 @@ function Player({index}: {index: number}) {
         onTimeUpdate={e=>tick(e.currentTarget.currentTime)}
         onSeeked={e=>tick(e.currentTarget.currentTime)} />
       <div className={s.options}>
-        <button aria-pressed={guide} onClick={switchTrack}>{guide ? 'Guide · Sesli' : 'Karaoke'}</button>
+        <button aria-pressed={guide} onClick={switchTrack}>{guide ? 'Vocals · Vokalli' : 'Karaoke'}</button>
         <button aria-pressed={slow} onClick={()=>{
           player.current!.defaultPlaybackRate = player.current!.playbackRate = slow ? 1 : 0.75;
           setSlow(!slow);

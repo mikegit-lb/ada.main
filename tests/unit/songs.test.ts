@@ -7,6 +7,7 @@ describe('sing-along timing', () => {
   it('links every workshop in notebook order', () => {
     expect(songs.slice(0, workshops.length).map(s => s.title)).toEqual(workshops.map(w => w.title));
   });
+  it('gives each song its own backing track', () => { expect(new Set(songs.map(s => s.beat)).size).toBe(songs.length); });
   songs.forEach((song,index) => it(song.title, () => {
     for (const file of ['Ava'+index, 'Andrew'+index, 'beat'+song.beat]) {
       expect(existsSync('public/audio/songs/'+file+'.mp3')).toBe(true);
@@ -16,6 +17,7 @@ describe('sing-along timing', () => {
     expect(song.lines).toHaveLength(8);
     song.lines.forEach(({line,tr,times,male}, row) => {
       expect(tr).toBeTruthy();
+      expect(times).toEqual(male);
       for (const voice of ['female','male'] as const) {
         const offsets = voice === 'female' ? times : male;
         expect(offsets).toHaveLength(line.split(' ').length);
