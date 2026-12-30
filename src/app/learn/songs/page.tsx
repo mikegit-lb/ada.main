@@ -3,33 +3,58 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { cue, songs } from './music';
+import { useStudentPreferences } from '@/components/student/StudentPreferencesContext';
+import { VOICE_MAP } from '@/lib/voice-assist';
 import s from './songs.module.css';
 
 export default function Songs() {
   const [index, select] = useState(0);
+  const { voice, toggleVoice } = useStudentPreferences();
+  useEffect(() => {
+    function readSong() {
+      const id = Number(window.location.hash.slice(1)) - 1;
+      select(Number.isInteger(id) && songs[id] ? id : 0);
+    }
+    readSong();
+    window.addEventListener('hashchange', readSong);
+    return () => window.removeEventListener('hashchange', readSong);
+  }, []);
+  function choose(next: number) {
+    window.history.replaceState(null, '', '#' + (next + 1));
+    select(next);
+  }
   return <main className={s.page}>
     <div className={s.wrap}>
       <Link href="/explore">← All activities · Tüm etkinlikler</Link>
       <h1>Sing along <span>Birlikte söyle</span></h1>
       <nav aria-label="Choose a song">
-        {songs.map((item,i) => <button key={item.id} aria-pressed={index===i} onClick={()=>select(i)}>
-          <b aria-hidden>{item.icon}</b><span>{item.title}<small>{item.label}</small></span>
-        </button>)}
+        <button aria-label="Previous song" onClick={()=>choose((index+songs.length-1)%songs.length)}>←</button>
+        <select aria-label="Choose a song" value={index} onChange={event=>choose(Number(event.target.value))}>
+          {songs.map((song,i)=><option key={song.title} value={i}>{i+1}. {song.title}</option>)}
+        </select>
+        <button aria-label="Next song" onClick={()=>choose((index+1)%songs.length)}>→</button>
       </nav>
-      <Player key={index} song={songs[index]} />
+      <div className={s.meta}>
+        <strong>{index < 50 ? 'A1 · '+(index+1)+' / 50' : 'Bonus · Ek şarkı'}</strong>
+        <button onClick={toggleVoice} aria-label="Change voice · Sesi değiştir">♫ {voice === 'female' ? 'Ava' : 'Andrew'} ⇄</button>
+      </div>
+      <Player key={index+voice} index={index} />
     </div>
   </main>;
 }
 
-function Player({song}: {song: typeof songs[number]}) {
+function Player({index}: {index: number}) {
+  const {voice} = useStudentPreferences();
+  const song = songs[index]!;
+  const actor = VOICE_MAP[voice].split('-')[2]!.replace('Neural', '');
   const player = useRef<HTMLAudioElement>(null);
   const [guide, setGuide] = useState(true);
   const [slow, setSlow] = useState(false);
   const [turkish, translate] = useState(false);
   const [time, tick] = useState(0);
   const [error, fail] = useState(false);
-  const {row, word} = cue(time, song);
-  const src = (voice: boolean) => '/songs/'+song.id+(voice ? '-guide' : '-music')+'.mp3';
+  const {row, word} = cue(time, song, voice);
+  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3';
 
   useEffect(() => {
     const audio = player.current!;
@@ -55,7 +80,7 @@ function Player({song}: {song: typeof songs[number]}) {
 
   return <section className={s.card} aria-label={song.title}>
     <header>
-      <strong>A1 · {song.topic}</strong>
+      <strong>{song.title}</strong>
       <audio ref={player} controls preload="metadata" aria-label={song.title} src={src(true)}
         onPlaying={()=>fail(false)} onError={()=>fail(true)}
         onTimeUpdate={e=>tick(e.currentTarget.currentTime)}

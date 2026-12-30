@@ -5,8 +5,11 @@
 .page h1 span{color:#6752ac;font-size:.55em;letter-spacing:-.02em}
 .page nav,.options{display:flex;gap:10px}
 .page button{cursor:pointer}
-.page nav button{display:flex;align-items:center;gap:12px;flex:1;text-align:left;padding:16px;border-radius:20px;background:#fff;font-size:19px;line-height:1.2;border:2px solid transparent}
-.page nav b{font-size:34px}
+.page nav button,.page nav select,.meta button{border-radius:14px;background:white;padding:12px;color:#482192;font-weight:800}
+.page nav select{min-width:0;flex:1;font-size:17px}
+.page nav button{min-width:44px;font-size:20px}
+.meta{display:flex;align-items:center;justify-content:space-between;color:#583b99;margin-top:12px}
+.meta button{padding:8px 14px}
 .page small{display:block;font-size:14px;font-weight:500;margin-top:3px}
 .page button[aria-pressed=true]{background:#5635ae;color:white}
 .card{margin-top:16px;background:white;border-radius:26px;box-shadow:0 12px 40px #37216d12;padding:0 18px 18px}
