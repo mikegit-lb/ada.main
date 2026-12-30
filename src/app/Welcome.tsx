@@ -25,6 +25,7 @@ export default function Welcome({ adult }: { adult: boolean }) {
           <p lang="tr">8–10 yaş için Türkçe destekli İngilizce. Luna ile yeni kelimeler öğren, hikâyeler oku, konuş ve kendi metnini yaz.</p>
           <div className={s.actions}>
             <Link className={s.ink} href={adult ? '/dashboard' : '/learn/a1'}>{adult ? 'Open dashboard · Panele git' : 'Try a lesson · Dersi dene'} <ArrowUpRight size={18}/></Link>
+            <Link href="/learn/songs">♫ Sing along · Birlikte söyle</Link>
             {!adult && <Link href="/explore">All activities · Tüm etkinlikler</Link>}
           </div>
         </div>

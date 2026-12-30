@@ -471,7 +471,8 @@ export function HomeHub({
 
             {/* Hero Action Row */}
             <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm md:gap-gutter-md">
-              <Link href="/learn/a1" className="rounded-full bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-900">A1 notebook · 5 skills including writing</Link>
+              <Link href="/learn/songs" className="rounded-full bg-violet-800 px-5 py-3 font-bold text-white">♫ Sing along · Birlikte söyle</Link>
+            <Link href="/learn/a1" className="rounded-full bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-900">A1 notebook · 5 skills including writing</Link>
               <Link
                 href="/learn/grammar"
                 className="inline-flex min-h-11 items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-primary whitespace-nowrap transition-colors duration-120 hover:bg-light-primary-container"

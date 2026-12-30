@@ -1,0 +1,24 @@
+.page{background:radial-gradient(circle at 10% 15%,#ffefbf,transparent 28%),#f4f1ff;color:#271e49;min-height:100vh;padding:24px 14px 64px}
+.wrap{max-width:700px;margin:auto}
+.page a,.page button{font-weight:750}
+.page h1{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:-.045em;margin:12px 0}
+.page h1 span{color:#6752ac;font-size:.55em;letter-spacing:-.02em}
+.page nav,.options{display:flex;gap:10px}
+.page button{cursor:pointer}
+.page nav button{display:flex;align-items:center;gap:12px;flex:1;text-align:left;padding:16px;border-radius:20px;background:#fff;font-size:19px;line-height:1.2;border:2px solid transparent}
+.page nav b{font-size:34px}
+.page small{display:block;font-size:14px;font-weight:500;margin-top:3px}
+.page button[aria-pressed=true]{background:#5635ae;color:white}
+.card{margin-top:16px;background:white;border-radius:26px;box-shadow:0 12px 40px #37216d12;padding:0 18px 18px}
+.card header{position:sticky;top:0;background:white;border-radius:24px;padding:14px 0 8px;text-align:center;z-index:1}
+.card audio{width:100%;margin:8px 0}
+.options{justify-content:center;flex-wrap:wrap;gap:6px}
+.options button{padding:9px 15px;border-radius:40px;background:#eeeafb;font-size:14px}
+.card p{text-align:center;color:#635b79;font-size:14px;margin:8px 0}
+.lyrics button{display:flex;align-items:center;width:100%;text-align:left;border-radius:14px;padding:8px;font-size:clamp(18px,3vw,24px);line-height:1.4}
+.lyrics button>span{width:9%;flex:none;text-align:center;color:#6041ac;font-size:16px}
+.lyrics button:hover{background:#f7f5ff}
+.lyrics button[aria-current]{background:#ede6ff;color:#452294}
+.lyrics em{font-style:normal}
+.active{background:#ffe167;color:#201734;box-shadow:0 0 0 3px #ffe167;border-radius:5px}
+@media(max-width:520px){.page nav button{font-size:16px;padding:10px;gap:6px}.page nav b{font-size:22px}.page small{font-size:12px}.card{padding:0 9px 12px}.options button{font-size:12px;padding:10px}.page nav{gap:6px}}

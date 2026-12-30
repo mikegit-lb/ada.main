@@ -116,7 +116,8 @@ export default function Practice({ studentId }: { studentId?: string }) {
   }
   const complete = page.done.includes(step);
   return <main className="mx-auto max-w-4xl space-y-5 px-4 py-7 text-slate-900">
-    <div className="flex flex-wrap justify-between gap-2 text-sm"><Link className="font-bold text-teal-800 underline" href="/courses/luna-a1-a2">← My course</Link><span>{storage}</span></div>
+    <div className="flex flex-wrap justify-between gap-2 text-sm"><Link className="font-bold text-teal-800 underline" href="/courses/luna-a1-a2">← My course</Link><Link href="/learn/songs" className="font-bold text-violet-800">♫ Sing along · Birlikte söyle</Link>
+            <span>{storage}</span></div>
     <p className="font-bold uppercase tracking-widest text-teal-800">A1 · Ages 8–10 · {workshops.filter(w => merged[w.id]?.done.length === 5).length} / {workshops.length} complete</p>
     <h1 className="text-3xl font-black sm:text-4xl">My English notebook</h1>
     <select aria-label="Choose a workshop" className="w-full rounded-xl border border-slate-400 bg-white p-3 text-lg font-bold" value={unit} onChange={event => open(Number(event.target.value))}>
