@@ -48,13 +48,13 @@ function Player({index}: {index: number}) {
   const song = songs[index]!;
   const actor = VOICE_MAP[voice].split('-')[2]!.replace('Neural', '');
   const player = useRef<HTMLAudioElement>(null);
-  const [guide, setGuide] = useState(true);
+  const [guide, setGuide] = useState(false);
   const [slow, setSlow] = useState(false);
   const [turkish, translate] = useState(false);
   const [time, tick] = useState(0);
   const [error, fail] = useState(false);
-  const {row, word} = cue(time, song, voice);
-  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3?v=2';
+  const {row, word} = cue(time, song, guide ? voice : 'karaoke');
+  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3?v=3';
 
   useEffect(() => {
     const audio = player.current!;
@@ -81,12 +81,13 @@ function Player({index}: {index: number}) {
   return <section className={s.card} aria-label={song.title}>
     <header>
       <strong>{song.title}</strong>
-      <audio ref={player} controls preload="metadata" aria-label={song.title} src={src(true)}
+      <audio ref={player} controls preload="metadata" aria-label={song.title} src={src(false)}
         onPlaying={()=>fail(false)} onError={()=>fail(true)}
         onTimeUpdate={e=>tick(e.currentTarget.currentTime)}
         onSeeked={e=>tick(e.currentTarget.currentTime)} />
       <div className={s.options}>
-        <button aria-pressed={guide} onClick={switchTrack}>{guide ? 'Vocals · Vokalli' : 'Karaoke'}</button>
+        <button aria-pressed={!guide} onClick={()=>guide && switchTrack()}>Karaoke</button>
+        <button aria-pressed={guide} onClick={()=>!guide && switchTrack()}>Read aloud · Sesli oku</button>
         <button aria-pressed={slow} onClick={()=>{
           player.current!.defaultPlaybackRate = player.current!.playbackRate = slow ? 1 : 0.75;
           setSlow(!slow);

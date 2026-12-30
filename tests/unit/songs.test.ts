@@ -15,11 +15,10 @@ describe('sing-along timing', () => {
     expect(cue(0,song).word).toBe(-1);
     expect(cue(27,song).word).toBe(-1);
     expect(song.lines).toHaveLength(8);
-    song.lines.forEach(({line,tr,times,male}, row) => {
+    song.lines.forEach(({line,tr,times,male,beat}, row) => {
       expect(tr).toBeTruthy();
-      expect(times).toEqual(male);
-      for (const voice of ['female','male'] as const) {
-        const offsets = voice === 'female' ? times : male;
+      for (const voice of ['female','male','karaoke'] as const) {
+        const offsets = voice === 'karaoke' ? beat : voice === 'female' ? times : male;
         expect(offsets).toHaveLength(line.split(' ').length);
         offsets.forEach((t,word) => {
           expect(cue(1.5 + 3*row + t,song,voice)).toEqual({row,word});
