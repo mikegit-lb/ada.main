@@ -38,6 +38,7 @@ export function SignupForm({ kind }: { kind: 'parent' | 'teacher' }) {
   const inputClass = 'mt-1 w-full rounded-xl border border-slate-300 px-3 py-2';
   return <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-5 py-12">
     <h1 className="text-3xl font-bold text-slate-900">Create a {kind} account</h1>
+    <p lang="tr" className="mt-3 text-slate-700">{kind === 'teacher' ? 'Öğretmen kaydı için adınızı, e-posta adresinizi, en az sekiz karakterli şifrenizi ve davet kodunuzu girin.' : 'Veli kaydı için adınızı, e-posta adresinizi ve en az sekiz karakterli bir şifre girin. Kayıttan sonra panelden çocuğunuzu ekleyin.'}</p>
     <p className="mt-2 text-slate-600">{kind === 'teacher' ? 'Enter the invitation code given to you by a parent or teacher.' : 'After signing up, you can add your first student.'}</p>
     <form className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-6" onSubmit={submit} noValidate>
       <label className="block font-semibold">Name<input className={inputClass} value={displayName} onChange={e => setName(e.target.value)} autoComplete="name" maxLength={100} required /></label>

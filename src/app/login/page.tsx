@@ -79,6 +79,7 @@ export default function AdultLoginPage() {
           Sign in to view CEFR A1–A2 mastery progress, review recent speaking
           recordings, and assign focus topics.
         </p>
+        <p lang="tr" className="mb-5 text-sm text-slate-700">Veli ve öğretmen girişi. Öğrencinin gelişimini takip etmek, ses kayıtlarını dinlemek ve çalışma konusu seçmek için e-posta adresiniz ve şifrenizle giriş yapın.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>

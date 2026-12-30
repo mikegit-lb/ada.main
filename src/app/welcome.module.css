@@ -1,0 +1,43 @@
+.page{background:#fffaf1;color:#28233f;min-height:100vh;padding:0 5% 4rem;font-family:"DM Sans",sans-serif}
+.header,.page main{max-width:1160px;margin:auto}
+.header,.brand,.actions,.ink,.tag,.page h3{display:flex;align-items:center;gap:.65rem}
+.header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #ded8ca}
+.brand,.page h1,.page h2,.page h3,.stamp{font-family:Outfit,sans-serif;font-weight:700}
+.brand{font-size:1.4rem;letter-spacing:-.04em}
+.page a{font-weight:700;font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
+.page .ink{background:#28233f;color:white;justify-content:center;padding:13px 20px;border-radius:30px;text-decoration:none;transition:transform .2s}
+.ink:hover{transform:translateY(-2px);background:#483986}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:center;padding:48px 0}
+.tag{font-size:.79rem;font-weight:700;letter-spacing:.09em;color:#56469a}
+.page h1{font-size:clamp(3rem,6.35vw,5.65rem);line-height:.99;letter-spacing:-.06em;margin:16px 0 22px}
+.page em{color:#634abb;font-style:normal}
+.page p{line-height:1.5;margin:8px 0;font-size:1.06rem}
+.page p[lang]{font-size:.96rem;color:#534e64}
+.actions{flex-wrap:wrap;margin-top:24px;gap:20px}
+.actions .ink{background:#6146b6}
+.art{position:relative;min-height:370px;background:radial-gradient(#ab99df 1px,transparent 1.5px) 0 0/18px 18px,#dbd2ff;border-radius:44% 44% 32px 32px}
+.sheet{position:absolute;top:13%;left:11%;width:75%;height:73%;border:2px solid;border-radius:15px;box-shadow:6px 7px #28233f;transform:rotate(-7deg);background:repeating-linear-gradient(white 0 32px,#c8e0ee 32px 33px);padding:38px 7%}
+.sheet:before{content:"";position:absolute;top:-13px;left:35%;width:32%;height:30px;background:#ffcf55;transform:rotate(10deg)}
+.sheet b{color:#65529b;font-size:.95rem}
+.sheet span{display:block;font:bold clamp(1.65rem,3.45vw,3rem) Outfit,sans-serif;letter-spacing:-.05em;margin:12px 0}
+.sheet u{text-decoration-color:#ee8669;text-underline-offset:6px}
+.sheet small{font-size:1rem}
+.art .cat{position:absolute;right:0;bottom:-3%;width:49%;height:auto;transform:rotate(8deg)}
+.star{position:absolute;right:5%;top:8%;transform:rotate(16deg)}
+.stamp{position:absolute;left:5%;bottom:4%;text-align:center;background:#ffab90;border:2px solid;border-radius:50%;padding:20px 0;width:100px;font-size:1.8rem;line-height:1;transform:rotate(-10deg)}
+.stamp small{font-size:.8rem;display:block;margin-top:5px}
+.page h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.04em}
+.page h2 span,.page h3 span{font:500 .69em "DM Sans",sans-serif;color:#59526c;letter-spacing:normal;margin-left:.25em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.grid article{padding:25px;background:#ffe5d7;border-radius:24px;display:flex;flex-direction:column}
+.grid article:nth-child(2){background:#d7f1df}
+.grid article:last-child{background:#e5e1fc}
+.page h3{font-size:1.55rem}
+.grid p{font-size:1rem}
+.grid p[lang]{margin:0 0 24px}
+.grid .ink{margin-top:auto}
+.grid a:last-child{text-align:center;padding-top:16px}
+.more{margin-top:42px;background:white;border-radius:24px;padding:clamp(20px,4vw,48px)}
+.more p{max-width:76ch}
+.more p[lang]+p{margin-top:24px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:30px;padding:32px 0}.art{min-height:295px;width:min(100%,410px);margin:auto}.sheet{padding-top:28px}.brand{font-size:1.05rem;gap:3px}.brand svg{width:34px}.header .ink{font-size:.8rem;padding:12px}.actions{gap:14px}.page h3{font-size:1.32rem}.stamp{width:78px;padding:13px 0}.star{width:45px}.header{flex-wrap:wrap}}

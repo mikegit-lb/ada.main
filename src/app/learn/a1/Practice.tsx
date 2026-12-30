@@ -7,6 +7,13 @@ import { workshops, type Workshop } from '@/content/courses/luna-a1-a2/workshops
 import { useStudentPreferences } from '@/components/student/StudentPreferencesContext';
 import { courseStorageKey, DEFAULT_COURSE_ID } from '@/lib/course-navigation';
 
+const guidance = [
+  'Kelimeleri dinle ve tekrar et. Türkçe anlamı için karta dokun, sonra kendini dene.',
+  'Kuralı oku. Boşluğa uygun sözcüğü seç ve cümleyi sesli söyle.',
+  'Metni dinle veya oku. Sorunun cevabını gösteren cümleyi bul.',
+  'Soruyu dinle ve kendi cevabını sesli söyle. Bir arkadaşınla rolleri değiştir.',
+  'Örneğe bak, sonra kendi metnini yaz. Gerçek ad, adres veya telefon numarası kullanma.',
+];
 const skills = ['Words', 'Grammar', 'Reading', 'Speaking', 'Writing'];
 const button = 'rounded-xl border border-teal-700 px-4 py-3 font-bold text-teal-900 hover:bg-teal-50';
 const primary = 'rounded-xl bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-900';
@@ -129,6 +136,7 @@ export default function Practice({ studentId }: { studentId?: string }) {
     </div>}
     <fieldset disabled={busy} className={panel + ' min-w-0'} key={lesson.id + step}>
       <h2 className="text-2xl font-black">{lesson.title} · {skills[step]}</h2>
+      <p lang="tr" className="text-slate-600">{guidance[step]}</p>
       {step === 0 && <Words lesson={lesson} pass={pass}/>}
       {step === 1 && <>
         <p className="rounded-xl bg-amber-50 p-4 text-lg">{lesson.rule}</p>

@@ -1,3 +1,4 @@
+import { workshops } from '@/content/courses/luna-a1-a2/workshops';
 import Link from 'next/link';
 import type { CourseManifest } from '@/content/courses/types';
 
@@ -7,7 +8,8 @@ export function CourseModules({ course, isDemo }: { course: CourseManifest; isDe
     <h1 className="mt-4 text-3xl font-bold">{course.titleEn}</h1>
     {course.id === 'luna-a1-a2' && <Link href="/learn/a1" className="mt-5 block rounded-2xl bg-teal-800 p-5 text-white">
       <strong>A1 notebook · Ages 8–10</strong>
-      <span className="block">34 workshops · Practise five skills and write your own texts</span>
+      <span className="block">{workshops.length} workshops · Practise five skills and write your own texts</span>
+      <span lang="tr">Kelimelerden kendi yazına kadar beş beceriyi birlikte geliştir.</span>
     </Link>}
     <p className="mt-2 text-slate-600">{course.titleTr}{isDemo ? ' · Demo mode' : ''}</p>
     <div className="mt-6 grid gap-4 sm:grid-cols-2">{[...course.modules].sort((a,b) => a.order - b.order).map(module =>
