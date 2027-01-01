@@ -144,22 +144,32 @@ export default function Practice({ studentId, initialUnit=0, initialStep=0 }: { 
       {step === 0 && <Words lesson={lesson} pass={pass}/>}
       {step === 1 && <>
         <p className="rounded-xl bg-amber-50 p-4 text-lg">{lesson.rule}</p>
-        <Check question={lesson.grammar} seed={unit} hint={'Try again. ' + lesson.rule} pass={pass}/>
+        <PairCheck lesson={lesson} seed={unit} pass={pass}/>
       </>}
       {step === 2 && <>
         <p className="text-xl leading-loose">{lesson.story}</p><Listen value={lesson.story}/>
-        <Check question={lesson.reading} seed={unit + 1} hint="Read it again. Find the sentence that gives you a clue." pass={pass}/>
+        <PairCheck lesson={lesson} reading seed={unit+1} pass={pass}/>
       </>}
       {step === 3 && <>
         <p>Listen, then answer out loud. Try it with a partner and swap roles.</p>
         <p className="rounded-2xl bg-sky-50 p-4 text-xl font-bold">{lesson.talk}</p>
         <Listen value={lesson.talk}/>
         <details><summary className="cursor-pointer font-bold text-teal-800">Show a sample answer</summary><p className="my-3 text-lg">{lesson.reply}</p><Listen value={lesson.reply}/></details>
-        <p>Change one detail. Ask your partner a question, too.</p>
+        <div className="space-y-2 rounded-xl bg-violet-50 p-4">
+          <h3 className="font-bold">Role play · Canlandırma</h3>
+          <p>{lesson.role}</p><Listen value={lesson.role}/>
+          <p lang="tr">Bir arkadaşınla canlandır. Sonra rolleri değiştir ve bir ayrıntıyı değiştir.</p>
+        </div>
         <button className={button} onClick={pass}>I said my own answer</button>
       </>}
       {step === 4 && <>
         <label className="block text-xl font-bold" htmlFor="draft">{lesson.task}</label>
+        <details className="rounded-xl bg-indigo-50 p-4">
+          <summary className="cursor-pointer font-bold">Extra writing challenge · Ek yazma görevi</summary>
+          <p className="my-3">{lesson.write}</p><Listen value={lesson.write}/>
+          <p lang="tr">Yanıtını aynı kutuda yeni bir satıra yaz. Aşağıdaki kelimelerden ikisini kullan.</p>
+          <p className="font-bold">{lesson.words.slice(0,5).map(w=>w[0]).join(' · ')}</p>
+        </details>
         <p>Use pretend names. Leave out addresses and phone numbers.</p>
         <details><summary className="cursor-pointer font-bold text-teal-800">See an example</summary><p className="my-3">{lesson.model}</p><Listen value={lesson.model}/></details>
         <textarea id="draft" className="w-full rounded-xl border border-slate-400 p-4 text-lg leading-9" rows={5} maxLength={800} value={page.draft} onChange={event => change({ ...page, synced: false, draft: event.target.value, done: page.done.filter(i => i !== 4) })}/>
@@ -186,10 +196,82 @@ function Words({ lesson, pass }: { lesson: Workshop; pass: () => void }) {
     <p>Listen and repeat. Tap a word to see its Turkish meaning. Then try the challenge.</p>
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{lesson.words.map(([en,tr]) =>
       <details key={en} className="rounded-xl bg-teal-50 p-3"><summary className="cursor-pointer text-lg font-bold">{en}</summary><p className="my-2">{tr}</p><Listen value={en}/></details>)}</div>
+    <details className="rounded-xl border border-teal-200 p-4">
+      <summary className="cursor-pointer font-bold text-teal-900">Spelling challenge · Yazım alıştırması</summary>
+      <Spell lesson={lesson}/>
+    </details>
     {!show ? <button className={primary} onClick={() => reveal(true)}>Start word challenge</button> : word ?
       <Check key={index} question={['Find the English word for “'+word[1]+'”',word[0],lesson.words[(index+3)%lesson.words.length]![0]]} seed={index+lesson.title.length} hint="Look at the word cards above and try again." pass={() => {
         if (index+1 === lesson.words.length) pass();
         setIndex(index+1);
       }}/> : <button className={button} onClick={() => setIndex(0)}>Try the words again</button>}
   </>;
+}
+
+function PairCheck({lesson,reading=false,seed,pass}:{lesson:Workshop;reading?:boolean;seed:number;pass:()=>void}) {
+  const [round,next]=useState(0);
+  const questions=reading ? [lesson.reading,lesson.fact] : [lesson.grammar,lesson.extra];
+  const hint=reading?'Try again. Look for a clue in the story.':'Try again. '+lesson.rule;
+  const sentence=lesson.extra[0].replace('___',lesson.extra[1]);
+  return <>
+    <p className="font-bold text-teal-800">{round === 2 ? '✓ 2 / 2' : 'Question '+(round+1)+' / 2'}
+      {reading && round===1 && ' · True or false? · Doğru mu yanlış mı?'}</p>
+    {round<2 ? <>
+      {round===1 && <p role="status">Well done! {questions[0]![0].includes('___')?questions[0]![0].replace('___',questions[0]![1]):questions[0]![1]}</p>}
+      <Check key={round} question={questions[round]!} seed={seed+round} hint={hint} pass={()=>{
+        if(round===1) pass();
+        next(round+1);
+      }}/>
+    </> : <>
+      <p role="status" className="rounded-xl bg-emerald-50 p-4">Well done! {reading ? lesson.fact[1]+ ' · '+lesson.fact[0] : sentence}</p>
+      <button className={button} onClick={()=>next(0)}>Try again · Tekrarla</button>
+    </>}
+    {reading ? <details className="rounded-xl bg-sky-50 p-4">
+      <summary className="cursor-pointer font-bold">Story detective · Öykü dedektifi</summary>
+      <p className="my-3">Find the sentence that helps you answer the first question. Read it aloud. Then tell the story in two sentences.</p>
+      <p lang="tr">İlk sorunun yanıtına ipucu veren cümleyi bul ve sesli oku. Öyküyü iki cümleyle anlat.</p>
+    </details> : round===2 && <BuildSentence sentence={sentence}/>}
+  </>;
+}
+
+function BuildSentence({sentence}:{sentence:string}) {
+  const tokens=sentence.split(' ');
+  const [chosen,setChosen]=useState<number[]>([]);
+  const [wrong,mark]=useState(false);
+  const done=chosen.length===tokens.length;
+  return <div className="space-y-3 rounded-xl bg-indigo-50 p-4">
+    <h3 className="font-bold">Build the sentence · Cümleyi kur</h3>
+    <p className="rounded-lg bg-white p-3 text-lg">{chosen.map(i=>tokens[i]).join(' ') || '…'}</p>
+    <div className="flex flex-wrap gap-2">{tokens.map((_,j)=>{
+      const i=(j+Math.ceil(tokens.length/2))%tokens.length;
+      return <button key={i} disabled={chosen.includes(i)} className={button+' bg-white disabled:opacity-30'} onClick={()=>{
+        const match=tokens[i]===tokens[chosen.length];
+        mark(!match);
+        if(match)setChosen([...chosen,i]);
+      }}>{tokens[i]}</button>;
+    })}</div>
+    <p role="status">{wrong?'Try a different word · Başka bir kelime dene':done?'✓ '+sentence:''}</p>
+    {done && <Listen value={sentence}/>}
+  </div>;
+}
+
+function Spell({lesson}:{lesson:Workshop}) {
+  const [index,setIndex]=useState(0);
+  const [value,setValue]=useState('');
+  const [checked,check]=useState(false);
+  const item=lesson.words[index];
+  if(!item)return <button className={button} onClick={()=>setIndex(0)}>✓ Spell again · Tekrar yaz</button>;
+  const [word,tr]=item;
+  const match=value.trim().toLowerCase()===word.toLowerCase();
+  return <div className="mt-3 space-y-3">
+    <p>Listen and type the word · Dinle ve yaz ({index+1}/{lesson.words.length})</p>
+    <Listen value={word}/>
+    <label className="block font-bold">{tr}
+      <input className="mt-2 block w-full rounded-xl border p-3" value={value} autoComplete="off" spellCheck={false}
+        onChange={e=>{setValue(e.target.value);check(false);}}/>
+    </label>
+    {checked&&<p role="status">{match?'✓ '+word:'Try again · İlk harf: '+word[0]}</p>}
+    {checked&&match?<button className={primary} onClick={()=>{setIndex(index+1);setValue('');check(false);}}>Next word →</button>:
+      <button className={button} disabled={!value.trim()} onClick={()=>check(true)}>Check · Kontrol et</button>}
+  </div>;
 }

@@ -8401,8 +8401,3162 @@
   ]
  },
  {
-  "title": "Sunshine Shoes",
+  "title": "Morning helpers",
   "beat": 50,
+  "lines": [
+   {
+    "line": "Open the curtains.",
+    "tr": "Perdeleri aç",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.431,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.365,
+     0.456
+    ]
+   },
+   {
+    "line": "Make your bed.",
+    "tr": "Yatağını topla",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.273,
+     0.378
+    ]
+   },
+   {
+    "line": "Rise and shine.",
+    "tr": "Kalk ve parla",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.556,
+     0.708
+    ],
+    "male": [
+     0.0,
+     0.391,
+     0.469
+    ]
+   },
+   {
+    "line": "Morning time.",
+    "tr": "Sabah vakti",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.365
+    ]
+   },
+   {
+    "line": "Feed the cat.",
+    "tr": "Kediyi besle",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.273,
+     0.365
+    ]
+   },
+   {
+    "line": "Water the plants.",
+    "tr": "Bitkileri sula",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.431,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.312,
+     0.404
+    ]
+   },
+   {
+    "line": "Rise and shine.",
+    "tr": "Kalk ve parla",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.556,
+     0.708
+    ],
+    "male": [
+     0.0,
+     0.391,
+     0.469
+    ]
+   },
+   {
+    "line": "Morning time.",
+    "tr": "Sabah vakti",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.365
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Brush and smile",
+  "beat": 51,
+  "lines": [
+   {
+    "line": "Here is my brush.",
+    "tr": "İşte fırçam",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.431,
+     0.597
+    ],
+    "male": [
+     0.0,
+     0.208,
+     0.306,
+     0.472
+    ]
+   },
+   {
+    "line": "Here is my paste.",
+    "tr": "İşte macunum",
+    "beat": [
+     0.0,
+     0.375,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.431,
+     0.597
+    ],
+    "male": [
+     0.0,
+     0.208,
+     0.319,
+     0.486
+    ]
+   },
+   {
+    "line": "Brush up high.",
+    "tr": "Yukarıyı fırçala",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.514
+    ],
+    "male": [
+     0.0,
+     0.347,
+     0.5
+    ]
+   },
+   {
+    "line": "Smile so wide.",
+    "tr": "Kocaman gülümse",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.667,
+     0.972
+    ],
+    "male": [
+     0.0,
+     0.542,
+     0.792
+    ]
+   },
+   {
+    "line": "Two whole minutes.",
+    "tr": "Tam iki dakika",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.569
+    ],
+    "male": [
+     0.0,
+     0.278,
+     0.5
+    ]
+   },
+   {
+    "line": "Morning and night.",
+    "tr": "Sabah ve akşam",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.569,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.431,
+     0.583
+    ]
+   },
+   {
+    "line": "Brush up high.",
+    "tr": "Yukarıyı fırçala",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.514
+    ],
+    "male": [
+     0.0,
+     0.347,
+     0.5
+    ]
+   },
+   {
+    "line": "Smile so wide.",
+    "tr": "Kocaman gülümse",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.667,
+     0.972
+    ],
+    "male": [
+     0.0,
+     0.542,
+     0.792
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The lunch queue",
+  "beat": 52,
+  "lines": [
+   {
+    "line": "Stand in line.",
+    "tr": "Sıraya gir",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.556,
+     0.708
+    ],
+    "male": [
+     0.0,
+     0.444,
+     0.569
+    ]
+   },
+   {
+    "line": "Wait your turn.",
+    "tr": "Sıranı bekle",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.278,
+     0.403
+    ]
+   },
+   {
+    "line": "Pass the tray.",
+    "tr": "Tepsiyi uzat",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.417,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.375,
+     0.486
+    ]
+   },
+   {
+    "line": "Smile and say.",
+    "tr": "Gülümse ve söyle",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.611,
+     0.764
+    ],
+    "male": [
+     0.0,
+     0.528,
+     0.639
+    ]
+   },
+   {
+    "line": "Soup for me.",
+    "tr": "Bana çorba",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.444,
+     0.597
+    ],
+    "male": [
+     0.0,
+     0.417,
+     0.625
+    ]
+   },
+   {
+    "line": "Bread please.",
+    "tr": "Ekmek lütfen",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375
+    ],
+    "male": [
+     0.0,
+     0.361
+    ]
+   },
+   {
+    "line": "Pass the tray.",
+    "tr": "Tepsiyi uzat",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.417,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.375,
+     0.486
+    ]
+   },
+   {
+    "line": "Smile and say.",
+    "tr": "Gülümse ve söyle",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.611,
+     0.764
+    ],
+    "male": [
+     0.0,
+     0.528,
+     0.639
+    ]
+   }
+  ]
+ },
+ {
+  "title": "A bedtime story",
+  "beat": 53,
+  "lines": [
+   {
+    "line": "Put on pyjamas.",
+    "tr": "Pijamalarını giy",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.25,
+     0.431
+    ],
+    "male": [
+     0.0,
+     0.231,
+     0.353
+    ]
+   },
+   {
+    "line": "Choose a book.",
+    "tr": "Bir kitap seç",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.34,
+     0.408
+    ]
+   },
+   {
+    "line": "Stars shine bright.",
+    "tr": "Yıldızlar parlıyor",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.625,
+     0.986
+    ],
+    "male": [
+     0.0,
+     0.462,
+     0.842
+    ]
+   },
+   {
+    "line": "Sleep well tonight.",
+    "tr": "Bu gece iyi uyu",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.472,
+     0.667
+    ],
+    "male": [
+     0.0,
+     0.462,
+     0.652
+    ]
+   },
+   {
+    "line": "Read one page.",
+    "tr": "Bir sayfa oku",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.611
+    ],
+    "male": [
+     0.0,
+     0.272,
+     0.476
+    ]
+   },
+   {
+    "line": "Turn off the light.",
+    "tr": "Işığı kapat",
+    "beat": [
+     0.0,
+     0.75,
+     1.5,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.542,
+     0.667
+    ],
+    "male": [
+     0.0,
+     0.326,
+     0.53,
+     0.639
+    ]
+   },
+   {
+    "line": "Stars shine bright.",
+    "tr": "Yıldızlar parlıyor",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.625,
+     0.986
+    ],
+    "male": [
+     0.0,
+     0.462,
+     0.842
+    ]
+   },
+   {
+    "line": "Sleep well tonight.",
+    "tr": "Bu gece iyi uyu",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.472,
+     0.667
+    ],
+    "male": [
+     0.0,
+     0.462,
+     0.652
+    ]
+   }
+  ]
+ },
+ {
+  "title": "My screen timer",
+  "beat": 54,
+  "lines": [
+   {
+    "line": "Set the timer.",
+    "tr": "Zamanlayıcıyı kur",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.319,
+     0.431
+    ]
+   },
+   {
+    "line": "Start the game.",
+    "tr": "Oyunu başlat",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.472,
+     0.569
+    ],
+    "male": [
+     0.0,
+     0.431,
+     0.528
+    ]
+   },
+   {
+    "line": "Time to stop.",
+    "tr": "Durma zamanı",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.292,
+     0.347
+    ]
+   },
+   {
+    "line": "Stretch and hop.",
+    "tr": "Esne ve zıpla",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.708,
+     0.875
+    ],
+    "male": [
+     0.0,
+     0.514,
+     0.597
+    ]
+   },
+   {
+    "line": "Rest your eyes.",
+    "tr": "Gözlerini dinlendir",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.375,
+     0.514
+    ]
+   },
+   {
+    "line": "Look outside.",
+    "tr": "Dışarı bak",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.292
+    ],
+    "male": [
+     0.0,
+     0.292
+    ]
+   },
+   {
+    "line": "Time to stop.",
+    "tr": "Durma zamanı",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.292,
+     0.347
+    ]
+   },
+   {
+    "line": "Stretch and hop.",
+    "tr": "Esne ve zıpla",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.708,
+     0.875
+    ],
+    "male": [
+     0.0,
+     0.514,
+     0.597
+    ]
+   }
+  ]
+ },
+ {
+  "title": "At the station",
+  "beat": 55,
+  "lines": [
+   {
+    "line": "Find the platform.",
+    "tr": "Peronu bul",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.417,
+     0.514
+    ],
+    "male": [
+     0.0,
+     0.338,
+     0.412
+    ]
+   },
+   {
+    "line": "Check the time.",
+    "tr": "Saate bak",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.431
+    ],
+    "male": [
+     0.0,
+     0.3,
+     0.4
+    ]
+   },
+   {
+    "line": "Here comes the train.",
+    "tr": "İşte tren geliyor",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.694,
+     0.806
+    ],
+    "male": [
+     0.0,
+     0.212,
+     0.45,
+     0.538
+    ]
+   },
+   {
+    "line": "Off again.",
+    "tr": "Yine yoldayız",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.275
+    ]
+   },
+   {
+    "line": "Hold your ticket.",
+    "tr": "Biletini tut",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.3,
+     0.412
+    ]
+   },
+   {
+    "line": "Take a seat.",
+    "tr": "Otur",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.375
+    ],
+    "male": [
+     0.0,
+     0.263,
+     0.312
+    ]
+   },
+   {
+    "line": "Here comes the train.",
+    "tr": "İşte tren geliyor",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.694,
+     0.806
+    ],
+    "male": [
+     0.0,
+     0.212,
+     0.45,
+     0.538
+    ]
+   },
+   {
+    "line": "Off again.",
+    "tr": "Yine yoldayız",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.275
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Packing a suitcase",
+  "beat": 56,
+  "lines": [
+   {
+    "line": "Pack my socks.",
+    "tr": "Çoraplarımı koy",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.528
+    ],
+    "male": [
+     0.0,
+     0.316,
+     0.447
+    ]
+   },
+   {
+    "line": "Pack my shorts.",
+    "tr": "Şortumu koy",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.528
+    ],
+    "male": [
+     0.0,
+     0.316,
+     0.434
+    ]
+   },
+   {
+    "line": "Zip the case.",
+    "tr": "Bavulu kapat",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.303,
+     0.382
+    ]
+   },
+   {
+    "line": "Find a place.",
+    "tr": "Bir yer bul",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.355,
+     0.408
+    ]
+   },
+   {
+    "line": "Take my towel.",
+    "tr": "Havlumu al",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.29,
+     0.421
+    ]
+   },
+   {
+    "line": "Take my hat.",
+    "tr": "Şapkamı al",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.276,
+     0.395
+    ]
+   },
+   {
+    "line": "Zip the case.",
+    "tr": "Bavulu kapat",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.303,
+     0.382
+    ]
+   },
+   {
+    "line": "Find a place.",
+    "tr": "Bir yer bul",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.355,
+     0.408
+    ]
+   }
+  ]
+ },
+ {
+  "title": "A night in a tent",
+  "beat": 57,
+  "lines": [
+   {
+    "line": "Pitch the tent.",
+    "tr": "Çadırı kur",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.35
+    ]
+   },
+   {
+    "line": "Roll out the mat.",
+    "tr": "Matı ser",
+    "beat": [
+     0.0,
+     0.75,
+     1.5,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.458,
+     0.556
+    ],
+    "male": [
+     0.0,
+     0.288,
+     0.425,
+     0.512
+    ]
+   },
+   {
+    "line": "Under the stars.",
+    "tr": "Yıldızların altında",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.431
+    ],
+    "male": [
+     0.0,
+     0.3,
+     0.375
+    ]
+   },
+   {
+    "line": "Here we are.",
+    "tr": "İşte buradayız",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.212,
+     0.362
+    ]
+   },
+   {
+    "line": "Hear the owls.",
+    "tr": "Baykuşları dinle",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.486
+    ],
+    "male": [
+     0.0,
+     0.212,
+     0.325
+    ]
+   },
+   {
+    "line": "Watch the moon.",
+    "tr": "Ayı izle",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.417,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.275,
+     0.362
+    ]
+   },
+   {
+    "line": "Under the stars.",
+    "tr": "Yıldızların altında",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.431
+    ],
+    "male": [
+     0.0,
+     0.3,
+     0.375
+    ]
+   },
+   {
+    "line": "Here we are.",
+    "tr": "İşte buradayız",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.212,
+     0.362
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The swimming pool",
+  "beat": 58,
+  "lines": [
+   {
+    "line": "Walk by the pool.",
+    "tr": "Havuz kenarında yürü",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.583,
+     0.722
+    ],
+    "male": [
+     0.0,
+     0.329,
+     0.474,
+     0.579
+    ]
+   },
+   {
+    "line": "Put on your cap.",
+    "tr": "Boneni tak",
+    "beat": [
+     0.0,
+     0.375,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.236,
+     0.347,
+     0.472
+    ],
+    "male": [
+     0.0,
+     0.224,
+     0.355,
+     0.461
+    ]
+   },
+   {
+    "line": "Kick your feet.",
+    "tr": "Ayaklarını çırp",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.278,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.263,
+     0.382
+    ]
+   },
+   {
+    "line": "Feel the beat.",
+    "tr": "Ritmi hisset",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.389,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.329,
+     0.434
+    ]
+   },
+   {
+    "line": "Float like a leaf.",
+    "tr": "Yaprak gibi yüz",
+    "beat": [
+     0.0,
+     0.375,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.444,
+     0.681,
+     0.764
+    ],
+    "male": [
+     0.0,
+     0.368,
+     0.526,
+     0.579
+    ]
+   },
+   {
+    "line": "Swim with me.",
+    "tr": "Benimle yüz",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.421,
+     0.605
+    ]
+   },
+   {
+    "line": "Kick your feet.",
+    "tr": "Ayaklarını çırp",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.278,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.263,
+     0.382
+    ]
+   },
+   {
+    "line": "Feel the beat.",
+    "tr": "Ritmi hisset",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.389,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.329,
+     0.434
+    ]
+   }
+  ]
+ },
+ {
+  "title": "At the museum",
+  "beat": 59,
+  "lines": [
+   {
+    "line": "See the bones.",
+    "tr": "Kemiklere bak",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.285,
+     0.394
+    ]
+   },
+   {
+    "line": "See the stone.",
+    "tr": "Taşa bak",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.486
+    ],
+    "male": [
+     0.0,
+     0.285,
+     0.38
+    ]
+   },
+   {
+    "line": "Look and learn.",
+    "tr": "Bak ve öğren",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.486,
+     0.667
+    ],
+    "male": [
+     0.0,
+     0.34,
+     0.476
+    ]
+   },
+   {
+    "line": "Take your turn.",
+    "tr": "Sıranı bekle",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.299,
+     0.408
+    ]
+   },
+   {
+    "line": "Draw a shell.",
+    "tr": "Deniz kabuğu çiz",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.353,
+     0.421
+    ]
+   },
+   {
+    "line": "Read the sign.",
+    "tr": "Tabelayı oku",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.403
+    ],
+    "male": [
+     0.0,
+     0.258,
+     0.353
+    ]
+   },
+   {
+    "line": "Look and learn.",
+    "tr": "Bak ve öğren",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.486,
+     0.667
+    ],
+    "male": [
+     0.0,
+     0.34,
+     0.476
+    ]
+   },
+   {
+    "line": "Take your turn.",
+    "tr": "Sıranı bekle",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.299,
+     0.408
+    ]
+   }
+  ]
+ },
+ {
+  "title": "A seed wakes up",
+  "beat": 60,
+  "lines": [
+   {
+    "line": "Plant a seed.",
+    "tr": "Tohum ek",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.332,
+     0.386
+    ]
+   },
+   {
+    "line": "Add some water.",
+    "tr": "Biraz su ekle",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.266,
+     0.439
+    ]
+   },
+   {
+    "line": "Grow little seed.",
+    "tr": "Büyü küçük tohum",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.306,
+     0.585
+    ]
+   },
+   {
+    "line": "Grow for me.",
+    "tr": "Benim için büyü",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.319,
+     0.519
+    ]
+   },
+   {
+    "line": "Roots go down.",
+    "tr": "Kökler iner",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.417,
+     0.611
+    ],
+    "male": [
+     0.0,
+     0.359,
+     0.532
+    ]
+   },
+   {
+    "line": "Leaves reach up.",
+    "tr": "Yapraklar yükselir",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.444,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.359,
+     0.612
+    ]
+   },
+   {
+    "line": "Grow little seed.",
+    "tr": "Büyü küçük tohum",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.306,
+     0.585
+    ]
+   },
+   {
+    "line": "Grow for me.",
+    "tr": "Benim için büyü",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.319,
+     0.519
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Busy bees",
+  "beat": 61,
+  "lines": [
+   {
+    "line": "Wings are moving.",
+    "tr": "Kanatlar hareket ediyor",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.472,
+     0.583
+    ],
+    "male": [
+     0.0,
+     0.361,
+     0.444
+    ]
+   },
+   {
+    "line": "Flowers are bright.",
+    "tr": "Çiçekler parlak",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.708,
+     0.875
+    ],
+    "male": [
+     0.0,
+     0.611,
+     0.722
+    ]
+   },
+   {
+    "line": "Buzz with me.",
+    "tr": "Benimle vızılda",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.444
+    ]
+   },
+   {
+    "line": "Little bee.",
+    "tr": "Küçük arı",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375
+    ],
+    "male": [
+     0.0,
+     0.403
+    ]
+   },
+   {
+    "line": "Find some nectar.",
+    "tr": "Biraz nektar bul",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.611
+    ],
+    "male": [
+     0.0,
+     0.403,
+     0.556
+    ]
+   },
+   {
+    "line": "Fly back home.",
+    "tr": "Eve uç",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.75
+    ],
+    "male": [
+     0.0,
+     0.333,
+     0.625
+    ]
+   },
+   {
+    "line": "Buzz with me.",
+    "tr": "Benimle vızılda",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.444
+    ]
+   },
+   {
+    "line": "Little bee.",
+    "tr": "Küçük arı",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375
+    ],
+    "male": [
+     0.0,
+     0.403
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Under the sea",
+  "beat": 62,
+  "lines": [
+   {
+    "line": "Silver fish.",
+    "tr": "Gümüş balık",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.528
+    ],
+    "male": [
+     0.0,
+     0.425
+    ]
+   },
+   {
+    "line": "A purple star.",
+    "tr": "Mor bir yıldız",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.236,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.2,
+     0.6
+    ]
+   },
+   {
+    "line": "Deep blue sea.",
+    "tr": "Masmavi deniz",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.569
+    ],
+    "male": [
+     0.0,
+     0.3,
+     0.5
+    ]
+   },
+   {
+    "line": "Swim with me.",
+    "tr": "Benimle yüz",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.4,
+     0.575
+    ]
+   },
+   {
+    "line": "Crabs walk sideways.",
+    "tr": "Yengeçler yan yürür",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.542,
+     0.847
+    ],
+    "male": [
+     0.0,
+     0.425,
+     0.625
+    ]
+   },
+   {
+    "line": "Dolphins jump high.",
+    "tr": "Yunuslar yükseğe zıplar",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.681,
+     0.972
+    ],
+    "male": [
+     0.0,
+     0.513,
+     0.738
+    ]
+   },
+   {
+    "line": "Deep blue sea.",
+    "tr": "Masmavi deniz",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.569
+    ],
+    "male": [
+     0.0,
+     0.3,
+     0.5
+    ]
+   },
+   {
+    "line": "Swim with me.",
+    "tr": "Benimle yüz",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.4,
+     0.575
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Four seasons",
+  "beat": 63,
+  "lines": [
+   {
+    "line": "Spring brings flowers.",
+    "tr": "İlkbahar çiçek getirir",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.542,
+     0.903
+    ],
+    "male": [
+     0.0,
+     0.472,
+     0.792
+    ]
+   },
+   {
+    "line": "Summer brings sun.",
+    "tr": "Yaz güneş getirir",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.569,
+     0.833
+    ],
+    "male": [
+     0.0,
+     0.472,
+     0.792
+    ]
+   },
+   {
+    "line": "Round the year.",
+    "tr": "Yıl boyunca",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.333,
+     0.403
+    ]
+   },
+   {
+    "line": "Seasons are here.",
+    "tr": "Mevsimler burada",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.611,
+     0.722
+    ],
+    "male": [
+     0.0,
+     0.569,
+     0.694
+    ]
+   },
+   {
+    "line": "Autumn leaves fall.",
+    "tr": "Sonbahar yaprakları düşer",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.444,
+     0.764
+    ],
+    "male": [
+     0.0,
+     0.417,
+     0.722
+    ]
+   },
+   {
+    "line": "Winter brings snow.",
+    "tr": "Kış kar getirir",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.542,
+     0.833
+    ],
+    "male": [
+     0.0,
+     0.361,
+     0.667
+    ]
+   },
+   {
+    "line": "Round the year.",
+    "tr": "Yıl boyunca",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.333,
+     0.403
+    ]
+   },
+   {
+    "line": "Seasons are here.",
+    "tr": "Mevsimler burada",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.611,
+     0.722
+    ],
+    "male": [
+     0.0,
+     0.569,
+     0.694
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Shadow detectives",
+  "beat": 64,
+  "lines": [
+   {
+    "line": "Stand in the sun.",
+    "tr": "Güneşte dur",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.583,
+     0.653,
+     0.75
+    ],
+    "male": [
+     0.0,
+     0.472,
+     0.542,
+     0.639
+    ]
+   },
+   {
+    "line": "Wave your hand.",
+    "tr": "El salla",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.306,
+     0.444
+    ],
+    "male": [
+     0.0,
+     0.278,
+     0.389
+    ]
+   },
+   {
+    "line": "Shadow play.",
+    "tr": "Gölge oyunu",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.528
+    ],
+    "male": [
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "line": "Every day.",
+    "tr": "Her gün",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.347
+    ]
+   },
+   {
+    "line": "Tall in the morning.",
+    "tr": "Sabah uzun",
+    "beat": [
+     0.0,
+     0.375,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.5,
+     0.583
+    ],
+    "male": [
+     0.0,
+     0.306,
+     0.389,
+     0.472
+    ]
+   },
+   {
+    "line": "Short at noon.",
+    "tr": "Öğlen kısa",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.514
+    ],
+    "male": [
+     0.0,
+     0.361,
+     0.472
+    ]
+   },
+   {
+    "line": "Shadow play.",
+    "tr": "Gölge oyunu",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.528
+    ],
+    "male": [
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "line": "Every day.",
+    "tr": "Her gün",
+    "beat": [
+     0.0,
+     1.125
+    ],
+    "times": [
+     0.0,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.347
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The new neighbour",
+  "beat": 65,
+  "lines": [
+   {
+    "line": "Someone is moving.",
+    "tr": "Biri taşınıyor",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.542,
+     0.681
+    ],
+    "male": [
+     0.0,
+     0.463,
+     0.575
+    ]
+   },
+   {
+    "line": "Next door today.",
+    "tr": "Bugün yan daireye",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.361,
+     0.583
+    ],
+    "male": [
+     0.0,
+     0.35,
+     0.525
+    ]
+   },
+   {
+    "line": "Hello next door.",
+    "tr": "Merhaba komşu",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.736
+    ],
+    "male": [
+     0.0,
+     0.288,
+     0.575
+    ]
+   },
+   {
+    "line": "One friend more.",
+    "tr": "Bir arkadaş daha",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.275,
+     0.538
+    ]
+   },
+   {
+    "line": "Come to the park.",
+    "tr": "Parka gel",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.417,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.225,
+     0.288,
+     0.413
+    ]
+   },
+   {
+    "line": "Bring your ball.",
+    "tr": "Topunu getir",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.278,
+     0.431
+    ],
+    "male": [
+     0.0,
+     0.238,
+     0.35
+    ]
+   },
+   {
+    "line": "Hello next door.",
+    "tr": "Merhaba komşu",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.458,
+     0.736
+    ],
+    "male": [
+     0.0,
+     0.288,
+     0.575
+    ]
+   },
+   {
+    "line": "One friend more.",
+    "tr": "Bir arkadaş daha",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.275,
+     0.538
+    ]
+   }
+  ]
+ },
+ {
+  "title": "A party invitation",
+  "beat": 66,
+  "lines": [
+   {
+    "line": "Come on Saturday.",
+    "tr": "Cumartesi gel",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.458
+    ],
+    "male": [
+     0.0,
+     0.236,
+     0.347
+    ]
+   },
+   {
+    "line": "Come at three.",
+    "tr": "Üçte gel",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.264,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.347
+    ]
+   },
+   {
+    "line": "Dance and play.",
+    "tr": "Dans et ve oyna",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.5,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.389,
+     0.514
+    ]
+   },
+   {
+    "line": "Party day.",
+    "tr": "Parti günü",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403
+    ],
+    "male": [
+     0.0,
+     0.361
+    ]
+   },
+   {
+    "line": "Bring a friend.",
+    "tr": "Bir arkadaş getir",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.403
+    ],
+    "male": [
+     0.0,
+     0.306,
+     0.375
+    ]
+   },
+   {
+    "line": "Sing with me.",
+    "tr": "Benimle söyle",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.375,
+     0.556
+    ]
+   },
+   {
+    "line": "Dance and play.",
+    "tr": "Dans et ve oyna",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.5,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.389,
+     0.514
+    ]
+   },
+   {
+    "line": "Party day.",
+    "tr": "Parti günü",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403
+    ],
+    "male": [
+     0.0,
+     0.361
+    ]
+   }
+  ]
+ },
+ {
+  "title": "At the post office",
+  "beat": 67,
+  "lines": [
+   {
+    "line": "Write a letter.",
+    "tr": "Mektup yaz",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.431
+    ],
+    "male": [
+     0.0,
+     0.299,
+     0.353
+    ]
+   },
+   {
+    "line": "Fold it twice.",
+    "tr": "İki kez katla",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.375,
+     0.486
+    ],
+    "male": [
+     0.0,
+     0.367,
+     0.448
+    ]
+   },
+   {
+    "line": "Send it away.",
+    "tr": "Gönder gitsin",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.486
+    ],
+    "male": [
+     0.0,
+     0.34,
+     0.421
+    ]
+   },
+   {
+    "line": "Happy mail day.",
+    "tr": "Mutlu posta günü",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.431,
+     0.708
+    ],
+    "male": [
+     0.0,
+     0.367,
+     0.625
+    ]
+   },
+   {
+    "line": "Buy a stamp.",
+    "tr": "Pul al",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.278,
+     0.361
+    ],
+    "male": [
+     0.0,
+     0.231,
+     0.312
+    ]
+   },
+   {
+    "line": "Stick it on.",
+    "tr": "Yapıştır",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.389,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.367,
+     0.462
+    ]
+   },
+   {
+    "line": "Send it away.",
+    "tr": "Gönder gitsin",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.486
+    ],
+    "male": [
+     0.0,
+     0.34,
+     0.421
+    ]
+   },
+   {
+    "line": "Happy mail day.",
+    "tr": "Mutlu posta günü",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.431,
+     0.708
+    ],
+    "male": [
+     0.0,
+     0.367,
+     0.625
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Jobs in town",
+  "beat": 68,
+  "lines": [
+   {
+    "line": "Bakers make bread.",
+    "tr": "Fırıncılar ekmek yapar",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.583,
+     0.903
+    ],
+    "male": [
+     0.0,
+     0.528,
+     0.75
+    ]
+   },
+   {
+    "line": "Vets help pets.",
+    "tr": "Veterinerler hayvanlara yardım eder",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.597
+    ],
+    "male": [
+     0.0,
+     0.319,
+     0.556
+    ]
+   },
+   {
+    "line": "All around town.",
+    "tr": "Şehrin her yanında",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.528
+    ]
+   },
+   {
+    "line": "Look around.",
+    "tr": "Etrafına bak",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.278
+    ],
+    "male": [
+     0.0,
+     0.25
+    ]
+   },
+   {
+    "line": "Drivers drive buses.",
+    "tr": "Şoförler otobüs sürer",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.535,
+     1.083
+    ],
+    "male": [
+     0.0,
+     0.486,
+     0.986
+    ]
+   },
+   {
+    "line": "Artists paint signs.",
+    "tr": "Sanatçılar tabela boyar",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.653,
+     1.028
+    ],
+    "male": [
+     0.0,
+     0.458,
+     0.75
+    ]
+   },
+   {
+    "line": "All around town.",
+    "tr": "Şehrin her yanında",
+    "beat": [
+     0.0,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.333,
+     0.694
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.528
+    ]
+   },
+   {
+    "line": "Look around.",
+    "tr": "Etrafına bak",
+    "beat": [
+     0.0,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.278
+    ],
+    "male": [
+     0.0,
+     0.25
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Our little theatre",
+  "beat": 69,
+  "lines": [
+   {
+    "line": "Open the curtain.",
+    "tr": "Perdeyi aç",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.431,
+     0.542
+    ],
+    "male": [
+     0.0,
+     0.35,
+     0.438
+    ]
+   },
+   {
+    "line": "Turn on the lights.",
+    "tr": "Işıkları yak",
+    "beat": [
+     0.0,
+     0.375,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.347,
+     0.472,
+     0.569
+    ],
+    "male": [
+     0.0,
+     0.325,
+     0.4,
+     0.5
+    ]
+   },
+   {
+    "line": "Take a bow.",
+    "tr": "Selam ver",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.263,
+     0.312
+    ]
+   },
+   {
+    "line": "Clap right now.",
+    "tr": "Şimdi alkışla",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.35,
+     0.55
+    ]
+   },
+   {
+    "line": "I am a king.",
+    "tr": "Ben bir kralım",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.278,
+     0.417,
+     0.5
+    ],
+    "male": [
+     0.0,
+     0.2,
+     0.275,
+     0.35
+    ]
+   },
+   {
+    "line": "You are a queen.",
+    "tr": "Sen bir kraliçesin",
+    "beat": [
+     0.0,
+     0.75,
+     1.125,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.319,
+     0.458,
+     0.528
+    ],
+    "male": [
+     0.0,
+     0.25,
+     0.375,
+     0.45
+    ]
+   },
+   {
+    "line": "Take a bow.",
+    "tr": "Selam ver",
+    "beat": [
+     0.0,
+     0.75,
+     1.875
+    ],
+    "times": [
+     0.0,
+     0.292,
+     0.389
+    ],
+    "male": [
+     0.0,
+     0.263,
+     0.312
+    ]
+   },
+   {
+    "line": "Clap right now.",
+    "tr": "Şimdi alkışla",
+    "beat": [
+     0.0,
+     0.75,
+     1.5
+    ],
+    "times": [
+     0.0,
+     0.403,
+     0.639
+    ],
+    "male": [
+     0.0,
+     0.35,
+     0.55
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Sunshine Shoes",
+  "beat": 70,
   "lines": [
    {
     "line": "My shoes are yellow.",
@@ -8584,7 +11738,7 @@
  },
  {
   "title": "Little Robot",
-  "beat": 51,
+  "beat": 71,
   "lines": [
    {
     "line": "I am a robot.",

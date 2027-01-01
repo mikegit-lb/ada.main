@@ -15,6 +15,8 @@ const units = [
   ['Out and about','Şehirde'], ['Adventures','Maceralar'],
   ['Around the world','Dünyayı keşfet'], ['At school & beyond','Okul ve çevrem'],
   ['Discover & share','Keşfet ve paylaş'], ['Our community','Çevremiz'],
+  ['Healthy habits','Sağlıklı alışkanlıklar'], ['Trips & visits','Geziler ve ziyaretler'],
+  ['Nature explorers','Doğa kâşifleri'], ['People & places','İnsanlar ve yerler'],
 ] as const;
 const skills = ['Words','Grammar','Reading','Speaking','Writing'];
 const practice = [

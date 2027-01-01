@@ -15,7 +15,7 @@ it('directs each role to the right entry point and keeps the demo accessible', (
     expect(document.querySelector('a[href="/signup/'+name.toLowerCase()+'"]')).toBeTruthy();
   }
   expect(screen.getByText(/Try a lesson/).getAttribute('href')).toBe('/learn/a1');
-  expect(screen.getByText(/50 konu var/).lang).toBe('tr');
+  expect(screen.getByText(/70 konu var/).lang).toBe('tr');
 });
 
 it('returns the learner hub after a student signs in', async () => {

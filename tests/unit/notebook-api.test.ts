@@ -30,7 +30,7 @@ it('saves a private page, detects conflicts and shares counts only with linked a
     expect(await (await GET(new Request(url,{headers}))).json()).toMatchObject([{draft:'My private page',revision:2}]);
     actor.mockResolvedValue(adult);
     const read = () => GET(new Request(url+'?studentId='+studentId));
-    expect(await (await read()).json()).toEqual({finished:0,total:50,skills:[1,0,0,0,1]});
+    expect(await (await read()).json()).toEqual({finished:0,total:70,skills:[1,0,0,0,1]});
     actor.mockResolvedValue({...adult,userId:'00000000-0000-4000-8000-000000000000'});
     expect((await read()).status).toBe(403);
   } finally { vi.restoreAllMocks(); await client.close(); }

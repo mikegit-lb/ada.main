@@ -43,3 +43,28 @@ it('allows correction and restores writing only for the same learner and worksho
   render(<Practice studentId="one"/>);
   expect(write().value).toBe('I am Pip.');
 });
+
+it('has two grammar and reading checks plus extension prompts for every workshop',()=>{
+  expect(workshops).toHaveLength(70);
+  for(const lesson of workshops){
+    expect(lesson.words.length).toBeGreaterThanOrEqual(12);
+    expect(lesson.extra[0].split('___')).toHaveLength(2);
+    expect(lesson.extra[1]).not.toBe(lesson.extra[2]);
+    expect(lesson.fact.slice(1).sort()).toEqual(['False','True']);
+    expect(lesson.role).not.toBe(lesson.talk);
+    expect(lesson.write).not.toBe(lesson.task);
+  }
+});
+
+it('requires both checks for new completion and supports sentence building',()=>{
+  vi.stubGlobal('localStorage',{getItem:()=>null,setItem:vi.fn()});
+  render(<Practice initialUnit={50} initialStep={1}/>);
+  fireEvent.click(screen.getByText('waters'));
+  expect(screen.queryByText(/Practice finished/)).toBeNull();
+  fireEvent.click(screen.getByText('make'));
+  expect(screen.getByText(/Try again/)).toBeTruthy();
+  fireEvent.click(screen.getByText('makes'));
+  expect(screen.getByText(/Practice finished/)).toBeTruthy();
+  for(const word of ['Tom','makes','his','bed.']) fireEvent.click(screen.getByRole('button',{name:word}));
+  expect(screen.getByText('✓ Tom makes his bed.')).toBeTruthy();
+});

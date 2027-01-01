@@ -35,7 +35,7 @@ export default function Songs() {
         <button aria-label="Next song" onClick={()=>choose((index+1)%songs.length)}>→</button>
       </nav>
       <div className={s.meta}>
-        <strong>{index < 50 ? 'A1 · '+(index+1)+' / 50' : 'Bonus · Ek şarkı'}</strong>
+        <strong>{index < songs.length-2 ? 'A1 · '+(index+1)+' / '+(songs.length-2) : 'Bonus · Ek şarkı'}</strong>
         <button onClick={toggleVoice} aria-label="Change voice · Sesi değiştir">♫ {voice === 'female' ? 'Ava' : 'Andrew'} ⇄</button>
       </div>
       <Player key={index+voice} index={index} />
@@ -54,7 +54,7 @@ function Player({index}: {index: number}) {
   const [time, tick] = useState(0);
   const [error, fail] = useState(false);
   const {row, word} = cue(time, song, guide ? voice : 'karaoke');
-  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3?v=3';
+  const src = (voice: boolean) => '/audio/songs/'+(voice ? actor+index : 'beat'+song.beat)+'.mp3?v=4';
 
   useEffect(() => {
     const audio = player.current!;

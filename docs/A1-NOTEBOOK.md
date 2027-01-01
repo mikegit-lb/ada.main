@@ -13,6 +13,10 @@ Open /learn/a1 from Home or the Luna course. This is a practice sequence aligned
 | 30–34 | Retell a mystery, write a postcard, solve a riddle, make plans and introduce someone | past verbs, going to, indefinite pronouns, suggestions, linking ideas |
 | 35–42 | Spell, borrow tools, buy clothes, follow a recipe, find rooms, count animals, visit a library and swap toys | polite questions, plurals, sequencing, position and invitations |
 | 43–50 | Describe an experiment, read signs, compare votes, ask for help, reuse materials and report news | cause and effect, comparison, time, object pronouns and questions |
+| 51–55 | Plan daily jobs, meals, hygiene, bedtime and breaks | routines, plurals, polite requests and sequencing |
+| 56–60 | Plan a train trip, pack, camp and visit a pool and museum | times, possession, rules and location |
+| 61–65 | Observe plants, animals, seasons and shadows | actions, abilities and comparisons |
+| 66–70 | Meet neighbours, plan parties, send mail and present a show | invitations, jobs and past events |
 
 Use one workshop across two short sessions. First model the words and rule, then read the passage together. Ask the learner to point to evidence for the answer. In the second session, swap dialogue roles, change a detail and write without looking at the model. For beginners accept labels or a sentence frame. For confident writers add a reason or a second sentence.
 
